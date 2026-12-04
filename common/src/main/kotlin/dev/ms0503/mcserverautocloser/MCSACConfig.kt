@@ -8,6 +8,8 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
+import dev.architectury.platform.Platform
+import dev.ms0503.mcserverautocloser.MCSACInfo.MOD_ID
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileInputStream
@@ -28,7 +30,7 @@ class MCSACConfig {
             .setPrettyPrinting()
             .create()
 
-        val config: MCSACConfig by lazy { loadFromFile(MCSACConfigFile.get()) }
+        val config: MCSACConfig by lazy { loadFromFile(Platform.getConfigFolder().resolve("${MOD_ID}.json").toFile()) }
 
         fun loadFromFile(file: File): MCSACConfig {
             val config = if(file.exists()) {
