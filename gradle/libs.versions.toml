@@ -18,10 +18,6 @@ version.ref = "architectury-loom"
 module = "co.uzzu.dotenv.gradle:co.uzzu.dotenv.gradle.gradle.plugin"
 version.ref = "dotenv"
 
-[libraries.fabric-api]
-module = "net.fabricmc.fabric-api:fabric-api"
-version.ref = "fabric-api"
-
 [libraries.fabric-loader]
 module = "net.fabricmc:fabric-loader"
 version.ref = "fabric-loader"
@@ -79,7 +75,6 @@ architectury = "9.2.14"
 architectury-loom = "1.10-SNAPSHOT"
 architectury-plugin = "3.4-SNAPSHOT"
 dotenv = "4.0.0"
-fabric-api = "0.83.0+1.20"
 fabric-loader = "0.18.4"
 forge = "1.20-46.0.14"
 jetbrains-annotations = "26.1.0"

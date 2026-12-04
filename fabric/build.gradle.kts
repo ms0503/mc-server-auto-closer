@@ -36,7 +36,6 @@ dependencies {
     mappings(loom.officialMojangMappings())
     minecraft(libs.minecraft)
     modImplementation(libs.architectury.fabric)
-    modImplementation(libs.fabric.api)
     modImplementation(libs.fabric.loader)
     modImplementation(libs.kotlin.fabric)
     shadowBundle(project(configuration = "transformProductionFabric", path = ":common"))
@@ -58,7 +57,6 @@ tasks.processResources {
 modrinth {
     dependencies.addAll(
         ModDependency("Ha28R6CL", DependencyType.REQUIRED), // Fabric Language Kotlin
-        ModDependency("P7dR8mSH", DependencyType.REQUIRED), // Fabric API
         ModDependency("lhGA9TYQ", DependencyType.REQUIRED), // Architectury API
         ModDependency("mOgUt4GM", DependencyType.OPTIONAL) // Modmenu (optional)
     )

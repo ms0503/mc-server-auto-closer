@@ -1,5 +1,7 @@
 package dev.ms0503.mcserverautocloser
 
+import dev.architectury.event.events.common.LifecycleEvent
+import dev.architectury.event.events.common.PlayerEvent
 import java.time.Duration
 import java.time.LocalTime
 import kotlin.time.Duration.Companion.milliseconds
@@ -11,6 +13,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import net.minecraft.server.MinecraftServer
+import net.minecraft.server.level.ServerPlayer
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
@@ -23,6 +26,9 @@ object MCSACMod {
     fun init() {
         LOG.info("Loaded setting: Enable time: ${MCSACConfig.config.enableTimeStart} - ${MCSACConfig.config.enableTimeEnd}")
         LOG.info("Loaded setting: Wait for joining player: ${MCSACConfig.config.waitTime} ms")
+        LifecycleEvent.SERVER_STARTED.register(::onServerStarted)
+        PlayerEvent.PLAYER_JOIN.register(::onPlayerJoined)
+        PlayerEvent.PLAYER_QUIT.register(::onPlayerLeft)
     }
 
     suspend fun stop(server: MinecraftServer) {
@@ -56,7 +62,7 @@ object MCSACMod {
         }
     }
 
-    fun onPlayerJoined(@Suppress("unused") server: MinecraftServer) {
+    fun onPlayerJoined(@Suppress("unused") player: ServerPlayer) {
         this.thread?.cancel()
         if(this.thread != null) {
             LOG.info("Canceled waiting for players.")
@@ -64,7 +70,8 @@ object MCSACMod {
         this.thread = null
     }
 
-    fun onPlayerLeaved(server: MinecraftServer) {
+    fun onPlayerLeft(player: ServerPlayer) {
+        val server = player.server
         val now = LocalTime.now()
         val waitForDisable = getWaitTimeForDisable(now)
         if(server.playerCount == 1) {
