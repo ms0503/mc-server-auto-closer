@@ -31,10 +31,6 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
                 isCanBeConsumed = false
                 isCanBeResolved = true
             }
-            val shadowBundle = configurations.register("shadowBundle") {
-                isCanBeConsumed = false
-                isCanBeResolved = true
-            }
             repositories {
                 maven {
                     name = "shedaniel"
@@ -46,12 +42,8 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
                     isTransitive = false
                 }
             }
-            tasks.named<ShadowJar>(SHADOW_JAR_TASK_NAME) {
-                archiveClassifier.set("dev-shadow")
-                configurations.set(listOf(shadowBundle.get()))
-            }
             tasks.named<RemapJarTask>(REMAP_JAR_TASK_NAME) {
-                inputFile.set(tasks.named<ShadowJar>(SHADOW_JAR_TASK_NAME).get().archiveFile)
+                inputFile.set(tasks.named<ShadowJar>(SHADOW_JAR_TASK_NAME).flatMap { it.archiveFile })
             }
             tasks.named("modrinth") {
                 dependsOn(tasks.named("build"))

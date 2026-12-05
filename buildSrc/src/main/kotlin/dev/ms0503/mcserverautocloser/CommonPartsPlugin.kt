@@ -1,6 +1,9 @@
 package dev.ms0503.mcserverautocloser
 
 import co.uzzu.dotenv.gradle.DotEnvRoot
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.SHADOW_JAR_TASK_NAME
+import com.github.jengelman.gradle.plugins.shadow.transformers.KotlinModuleMetadataTransformer
 import dev.ms0503.mcserverautocloser.Constants.ARCHIVES_NAME
 import dev.ms0503.mcserverautocloser.Constants.DESCRIPTION
 import dev.ms0503.mcserverautocloser.Constants.MAVEN_GROUP
@@ -19,8 +22,11 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.tasks.javadoc.Javadoc
+import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
+import org.gradle.kotlin.dsl.kotlin
 import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.withType
 import org.gradle.plugins.signing.SigningExtension
@@ -37,6 +43,7 @@ class CommonPartsPlugin : Plugin<Project> {
         with(project) {
             plugins.apply {
                 apply("base")
+                apply("com.gradleup.shadow")
                 apply("idea")
                 apply("java")
                 apply("org.jetbrains.kotlin.jvm")
@@ -47,6 +54,7 @@ class CommonPartsPlugin : Plugin<Project> {
             }
             group = MAVEN_GROUP
             version = "${VERSION}+${libs.findVersion("minecraft").get()}"
+            val shadowBundle = configurations.register("shadowBundle")
             configure<BasePluginExtension> {
                 archivesName.set("${ARCHIVES_NAME}-${name}")
             }
@@ -56,6 +64,10 @@ class CommonPartsPlugin : Plugin<Project> {
             }
             configure<LoomGradleExtensionAPI> {
                 silentMojangMappingsLicense()
+            }
+            dependencies {
+                shadowBundle(kotlin("stdlib"))
+                shadowBundle(libs.findLibrary("kotlinx-coroutines-core").get())
             }
             tasks.withType<JavaCompile>().configureEach {
                 options.encoding = "UTF-8"
@@ -71,8 +83,19 @@ class CommonPartsPlugin : Plugin<Project> {
             tasks.named<Jar>("jar") {
                 archiveClassifier.set("dev")
             }
+            tasks.named<ShadowJar>(SHADOW_JAR_TASK_NAME) {
+                addMultiReleaseAttribute = false
+                archiveClassifier.set("dev-shadow")
+                configurations.set(listOf(shadowBundle.get()))
+                exclude("org/**/*")
+                relocate("_COROUTINE", "dev.ms0503.mcserverautocloser.internal._COROUTINE")
+                relocate("kotlin", "dev.ms0503.mcserverautocloser.internal.kotlin")
+                relocate("kotlinx", "dev.ms0503.mcserverautocloser.internal.kotlinx")
+                transform(KotlinModuleMetadataTransformer::class.java)
+            }
             tasks.named<RemapJarTask>(REMAP_JAR_TASK_NAME) {
                 archiveClassifier.set(null as String?)
+                inputFile.set(tasks.named<ShadowJar>(SHADOW_JAR_TASK_NAME).flatMap { it.archiveFile })
             }
             tasks.named("assemble") {
                 dependsOn(tasks.named(REMAP_JAR_TASK_NAME))
@@ -81,6 +104,7 @@ class CommonPartsPlugin : Plugin<Project> {
                 publications {
                     create("maven", MavenPublication::class.java) {
                         artifact(tasks.named("jar"))
+                        artifact(tasks.named(SHADOW_JAR_TASK_NAME))
                         artifactId = extensions.getByType<BasePluginExtension>().archivesName.get()
                         from(components.named("java").get())
                         pom {

@@ -17,7 +17,6 @@ architectury {
 
 val common: Configuration by configurations.getting
 val developmentFabric: Configuration by configurations.getting
-val shadowBundle: Configuration by configurations.getting
 
 configurations {
     compileClasspath.configure {
@@ -29,15 +28,11 @@ configurations {
     }
 }
 
-repositories {
-}
-
 dependencies {
     mappings(loom.officialMojangMappings())
     minecraft(libs.minecraft)
     modImplementation(libs.architectury.fabric)
     modImplementation(libs.fabric.loader)
-    modImplementation(libs.kotlin.fabric)
     shadowBundle(project(configuration = "transformProductionFabric", path = ":common"))
 }
 
@@ -56,7 +51,6 @@ tasks.processResources {
 
 modrinth {
     dependencies.addAll(
-        ModDependency("Ha28R6CL", DependencyType.REQUIRED), // Fabric Language Kotlin
         ModDependency("lhGA9TYQ", DependencyType.REQUIRED), // Architectury API
         ModDependency("mOgUt4GM", DependencyType.OPTIONAL) // Modmenu (optional)
     )

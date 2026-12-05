@@ -1,7 +1,7 @@
 issueTrackerURL = "https://github.com/ms0503/mc-server-auto-closer/issues"
 license = "MIT"
-loaderVersion = "[4.3,)"
-modLoader = "kotlinforforge"
+loaderVersion = "[46.0.1,)"
+modLoader = "javafml"
 
 [[dependencies."${mod_id}"]]
 mandatory = true

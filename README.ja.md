@@ -20,12 +20,10 @@ Minecraftサーバーが無人状態で一定時間経過した場合に、自�
 ### Fabric
 
 - Fabric Loader 0.14.21〜
-- Fabric Language Kotlin 1.9.4+kotlin.1.8.21〜
 
 ### Forge
 
 - Forge 1.20-46.0.1〜
-- Kotlin for Forge 4.3.0〜
 
 ## 設定
 

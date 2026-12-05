@@ -22,7 +22,6 @@ loom {
 
 val common: Configuration by configurations.getting
 val developmentForge: Configuration by configurations.getting
-val shadowBundle: Configuration by configurations.getting
 
 configurations {
     compileClasspath.configure {
@@ -34,19 +33,11 @@ configurations {
     }
 }
 
-repositories {
-    maven {
-        name = "Kotlin for Forge"
-        url = uri("https://thedarkcolour.github.io/KotlinForForge")
-    }
-}
-
 dependencies {
     mappings(loom.officialMojangMappings())
     minecraft(libs.minecraft)
     forge(libs.forge)
     modImplementation(libs.architectury.forge)
-    modImplementation(libs.kotlin.forge)
     shadowBundle(project(configuration = "transformProductionForge", path = ":common"))
 }
 
@@ -65,8 +56,7 @@ tasks.processResources {
 
 modrinth {
     dependencies.addAll(
-        ModDependency("lhGA9TYQ", DependencyType.REQUIRED), // Architectury API
-        ModDependency("ordsPcFz", DependencyType.REQUIRED) // Kotlin for Forge
+        ModDependency("lhGA9TYQ", DependencyType.REQUIRED) // Architectury API
     )
     loaders.add("forge")
     token = env.MODRINTH_TOKEN.value

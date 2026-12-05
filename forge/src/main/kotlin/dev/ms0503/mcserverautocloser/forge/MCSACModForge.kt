@@ -5,12 +5,12 @@ import dev.ms0503.mcserverautocloser.MCSACInfo
 import dev.ms0503.mcserverautocloser.MCSACMod
 import dev.ms0503.mcserverautocloser.MCSACMod.LOG
 import net.minecraftforge.fml.common.Mod
-import thedarkcolour.kotlinforforge.forge.MOD_CONTEXT
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
 
 @Mod(MCSACInfo.MOD_ID)
 class MCSACModForge {
     init {
-        EventBuses.registerModEventBus(MCSACInfo.MOD_ID, MOD_CONTEXT.getKEventBus())
+        EventBuses.registerModEventBus(MCSACInfo.MOD_ID, FMLJavaModLoadingContext.get().modEventBus)
         MCSACMod.init()
         LOG.info("${MCSACInfo.MOD_NAME} initialized!")
     }

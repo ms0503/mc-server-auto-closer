@@ -20,12 +20,10 @@ This is a mod that automatically shuts down the Minecraft server if it remains u
 ### Fabric
 
 - Fabric Loader 0.14.21 or later
-- Fabric Language Kotlin 1.9.4+kotlin.1.8.21 or later
 
 ### Forge
 
 - Forge 1.20-46.0.1 or later
-- Kotlin for Forge 4.3.0 or later
 
 ## Configuration
 
