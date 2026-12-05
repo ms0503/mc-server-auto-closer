@@ -51,10 +51,10 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
             configure<ModrinthExtension> {
                 changelog.set(rootProject.file("CHANGELOG.md").readText())
                 debugMode.set(false)
-                gameVersions.add(libs.findVersion("minecraft").get().toString())
-                projectId.set(rootProject.properties["modrinth_project_id"] as String)
+                gameVersions.add(libs.findVersion("minecraft").map { it.toString() }.get())
+                projectId.set(providers.gradleProperty("modrinth_project_id"))
                 syncBodyFrom.set(rootProject.file("README.md").readText())
-                uploadFile.set(tasks.named<RemapJarTask>("remapJar"))
+                uploadFile.set(tasks.named(REMAP_JAR_TASK_NAME))
                 versionNumber.set(version.toString())
                 versionType.set("release")
             }

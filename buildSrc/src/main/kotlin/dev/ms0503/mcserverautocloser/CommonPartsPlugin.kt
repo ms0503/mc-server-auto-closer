@@ -136,7 +136,7 @@ class CommonPartsPlugin : Plugin<Project> {
                 repositories {
                     maven {
                         name = "build"
-                        url = rootProject.layout.buildDirectory.dir("repo").get().asFile.toURI()
+                        url = rootProject.layout.buildDirectory.dir("repo").map { it.asFile.toURI() }.get()
                     }
                 }
             }

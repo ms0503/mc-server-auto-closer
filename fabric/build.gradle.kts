@@ -4,6 +4,7 @@ import dev.ms0503.mcserverautocloser.Constants.DESCRIPTION
 import dev.ms0503.mcserverautocloser.Constants.MOD_ID
 import dev.ms0503.mcserverautocloser.Constants.MOD_NAME
 import dev.ms0503.mcserverautocloser.Constants.VERSION
+import org.jetbrains.kotlin.gradle.utils.extendsFrom
 
 plugins {
     `common-parts`
@@ -15,17 +16,13 @@ architectury {
     platformSetupLoomIde()
 }
 
-val common: Configuration by configurations.getting
-val developmentFabric: Configuration by configurations.getting
+val common = configurations.named("common")
+val developmentFabric = configurations.named("developmentFabric")
 
 configurations {
-    compileClasspath.configure {
-        extendsFrom(common.get())
-    }
-    developmentFabric.extendsFrom(common.get())
-    runtimeClasspath.configure {
-        extendsFrom(common.get())
-    }
+    compileClasspath.extendsFrom(common)
+    developmentFabric.extendsFrom(common)
+    runtimeClasspath.extendsFrom(common)
 }
 
 dependencies {

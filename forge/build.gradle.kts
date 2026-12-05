@@ -4,6 +4,7 @@ import dev.ms0503.mcserverautocloser.Constants.DESCRIPTION
 import dev.ms0503.mcserverautocloser.Constants.MOD_ID
 import dev.ms0503.mcserverautocloser.Constants.MOD_NAME
 import dev.ms0503.mcserverautocloser.Constants.VERSION
+import org.jetbrains.kotlin.gradle.utils.extendsFrom
 
 plugins {
     `common-parts`
@@ -20,17 +21,13 @@ loom {
     }
 }
 
-val common: Configuration by configurations.getting
-val developmentForge: Configuration by configurations.getting
+val common = configurations.named("common")
+val developmentForge = configurations.named("developmentForge")
 
 configurations {
-    compileClasspath.configure {
-        extendsFrom(common.get())
-    }
-    developmentForge.extendsFrom(common.get())
-    runtimeClasspath.configure {
-        extendsFrom(common.get())
-    }
+    compileClasspath.extendsFrom(common)
+    developmentForge.extendsFrom(common)
+    runtimeClasspath.extendsFrom(common)
 }
 
 dependencies {
