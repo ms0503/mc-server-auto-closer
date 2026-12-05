@@ -59,7 +59,6 @@ class CommonPartsPlugin : Plugin<Project> {
                 archivesName.set("${ARCHIVES_NAME}-${name}")
             }
             configure<JavaPluginExtension> {
-                withJavadocJar()
                 withSourcesJar()
             }
             configure<LoomGradleExtensionAPI> {
