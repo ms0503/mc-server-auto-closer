@@ -26,11 +26,8 @@
     },
     "description": "${description}",
     "entrypoints": {
-        "main": [
-            {
-                "adapter": "kotlin",
-                "value": "dev.ms0503.mcserverautocloser.fabric.MCSACModFabric"
-            }
+        "server": [
+            "dev.ms0503.mcserverautocloser.fabric.MCSACModFabric"
         ]
     },
     "environment": "server",
