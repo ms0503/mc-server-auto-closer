@@ -1,5 +1,5 @@
-$RECYCLE.BIN/
-**/build/
+$RECYCLE.BIN
+**/build/*
 *.cab
 *.class
 *.ctxt
@@ -36,6 +36,7 @@ $RECYCLE.BIN/
 .apdisk
 .com.apple.timemachine.donotpresent
 .directory
+.direnv
 .env
 .env.*
 .fseventsd
@@ -43,9 +44,10 @@ $RECYCLE.BIN/
 .gradle
 .gradletasknamecache
 .idea/runConfigurations/Minecraft_*.xml
-.idea_modules/
-.kotlin/
+.idea_modules
+.kotlin
 .nfs*
+.pre-commit-config.yaml
 Icon
 Network Trash Folder
 Temporary Items
@@ -53,15 +55,16 @@ Thumbs.db
 Thumbs.db:encryptable
 [Dd]esktop.ini
 atlassian-ide-plugin.xml
-build/
 ehthumbs.db
 ehthumbs_vista.db
 gradle-app.setting
 hs_err_pid*
 kls_database.db
-out/
-run/
-runs/
+out
+result*
+run
+runs
 
+!**/src/**/build/*
 !.env.example
 !gradle-wrapper.jar

@@ -9,5 +9,5 @@ in
 ./publisher.sh
 |> builtins.readFile
 |> substituteVars
-|> writeScriptBin "publisher"
+|> writeScriptBin "publish"
 # vim: et sw=2

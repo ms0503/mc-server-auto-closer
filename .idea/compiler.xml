@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="25" />
+    <bytecodeTargetLevel target="1.6">
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.common" target="17" />
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.common.main" target="17" />
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.common.test" target="17" />
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.fabric.main" target="17" />
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.fabric.test" target="17" />
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.forge.main" target="17" />
+      <module name="dev.ms0503.1_17_1-1_20_2-fabric-forge.forge.test" target="17" />
+    </bytecodeTargetLevel>
   </component>
 </project>

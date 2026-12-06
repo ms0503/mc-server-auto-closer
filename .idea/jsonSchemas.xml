@@ -28,7 +28,7 @@
               <option name="patterns">
                 <list>
                   <Item>
-                    <option name="path" value="fabric/src/main/resources/fabric.mod.json" />
+                    <option name="path" value="platforms/1.17.1-1.20.2-fabric-forge/fabric/src/main/resources/fabric.mod.json" />
                   </Item>
                 </list>
               </option>

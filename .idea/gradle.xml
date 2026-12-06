@@ -7,9 +7,22 @@
         <compositeConfiguration>
           <compositeBuild compositeDefinitionSource="SCRIPT">
             <builds>
-              <build path="$PROJECT_DIR$/buildSrc" name="buildSrc">
+              <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" name="MCServerAutoCloser-1.17.1-1.20.2-fabric-forge">
                 <projects>
-                  <project path="$PROJECT_DIR$/buildSrc" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/common" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/fabric" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/forge" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" name="local-build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/build-logic" name="build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/build-logic" />
                 </projects>
               </build>
             </builds>
@@ -19,10 +32,12 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/buildSrc" />
-            <option value="$PROJECT_DIR$/common" />
-            <option value="$PROJECT_DIR$/fabric" />
-            <option value="$PROJECT_DIR$/forge" />
+            <option value="$PROJECT_DIR$/build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/common" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/fabric" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/forge" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" />
           </set>
         </option>
         <option name="resolveExternalAnnotations" value="true" />

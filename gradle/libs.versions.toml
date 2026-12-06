@@ -1,46 +1,18 @@
-[libraries.architectury]
-module = "dev.architectury:architectury"
-version.ref = "architectury"
-
-[libraries.architectury-fabric]
-module = "dev.architectury:architectury-fabric"
-version.ref = "architectury"
-
-[libraries.architectury-forge]
-module = "dev.architectury:architectury-forge"
-version.ref = "architectury"
-
 [libraries.architectury-loom]
 module = "dev.architectury.loom:dev.architectury.loom.gradle.plugin"
 version.ref = "architectury-loom"
+
+[libraries.architectury-plugin]
+module = "architectury-plugin:architectury-plugin.gradle.plugin"
+version.ref = "architectury-plugin"
 
 [libraries.dotenv-plugin]
 module = "co.uzzu.dotenv.gradle:co.uzzu.dotenv.gradle.gradle.plugin"
 version.ref = "dotenv"
 
-[libraries.fabric-loader]
-module = "net.fabricmc:fabric-loader"
-version.ref = "fabric-loader"
-
-[libraries.forge]
-module = "net.minecraftforge:forge"
-version.ref = "forge"
-
-[libraries.jetbrains-annotations]
-module = "org.jetbrains:annotations"
-version.ref = "jetbrains-annotations"
-
 [libraries.kotlin-plugin]
 module = "org.jetbrains.kotlin:kotlin-gradle-plugin"
 version.ref = "kotlin"
-
-[libraries.kotlinx-coroutines-core]
-module = "org.jetbrains.kotlinx:kotlinx-coroutines-core"
-version.ref = "kotlinx-coroutines-core"
-
-[libraries.minecraft]
-module = "com.mojang:minecraft"
-version.ref = "minecraft"
 
 [libraries.minotaur]
 module = "com.modrinth.minotaur:com.modrinth.minotaur.gradle.plugin"
@@ -50,28 +22,14 @@ version.ref = "minotaur"
 module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin"
 version.ref = "shadow"
 
-[plugins.architectury]
-id = "architectury-plugin"
-version.ref = "architectury-plugin"
-
-[plugins.architectury-loom]
-id = "dev.architectury.loom"
-version.ref = "architectury-loom"
-
 [plugins.dotenv]
 id = "co.uzzu.dotenv.gradle"
 version.ref = "dotenv"
 
 [versions]
-architectury = "9.2.14"
 architectury-loom = "1.17-SNAPSHOT"
 architectury-plugin = "3.5-SNAPSHOT"
 dotenv = "4.+"
-fabric-loader = "0.18.4"
-forge = "1.20-46.0.14"
-jetbrains-annotations = "26.+"
 kotlin = "2.5.0"
-kotlinx-coroutines-core = "1.11.0"
-minecraft = "1.20"
 minotaur = "2.+"
 shadow = "9.+"
