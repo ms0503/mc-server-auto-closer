@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     `java-library`
-    alias(libs.plugins.kotlin)
+    alias(rootLibs.plugins.kotlin)
     id("dev.ms0503.mcserverautocloser.build.base") apply false
 }
 
@@ -34,5 +34,5 @@ dependencies {
     api(libs.slf4j)
     implementation(kotlin("stdlib"))
     implementation(libs.gson)
-    implementation(libs.kotlinx.coroutines.core)
+    implementation(rootLibs.kotlinx.coroutines.core)
 }

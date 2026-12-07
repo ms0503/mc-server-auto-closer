@@ -15,9 +15,9 @@ repositories {
 
 dependencies {
     implementation(gradleApi())
-    implementation(libs.dotenv.plugin)
-    implementation(libs.kotlin.plugin)
-    implementation(libs.shadow.plugin)
+    implementation(rootLibs.dotenv.plugin)
+    implementation(rootLibs.kotlin.plugin)
+    implementation(rootLibs.shadow.plugin)
     implementation(project(":MCServerAutoCloser-build-logic-base"))
 }
 

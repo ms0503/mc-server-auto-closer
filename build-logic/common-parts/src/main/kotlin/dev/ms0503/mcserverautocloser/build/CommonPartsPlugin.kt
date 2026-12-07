@@ -27,11 +27,8 @@ import org.gradle.plugins.signing.SigningExtension
 
 class CommonPartsPlugin : Plugin<Project> {
     override fun apply(project: Project) {
-        val env: DotEnvRoot = project.extensions.getByType<DotEnvRoot>()
-        val libs: VersionCatalog = project
-            .extensions
-            .getByType<VersionCatalogsExtension>()
-            .named("libs")
+        val env = project.extensions.getByType<DotEnvRoot>()
+        val rootLibs = project.extensions.getByType<VersionCatalogsExtension>().named("rootLibs")
         with(project) {
             pluginManager.apply {
                 apply("base")
@@ -50,7 +47,7 @@ class CommonPartsPlugin : Plugin<Project> {
             }
             dependencies {
                 shadowBundle(kotlin("stdlib"))
-                shadowBundle(libs.findLibrary("kotlinx-coroutines-core").get())
+                shadowBundle(rootLibs.findLibrary("kotlinx-coroutines-core").get())
             }
             tasks.withType<JavaCompile>().configureEach {
                 options.encoding = "UTF-8"

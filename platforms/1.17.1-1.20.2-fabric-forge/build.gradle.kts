@@ -1,9 +1,9 @@
 import dev.ms0503.mcserverautocloser.build.Constants.ARCHIVES_NAME
 
 plugins {
-    alias(libs.plugins.architectury)
-    alias(libs.plugins.architectury.loom) apply false
-    alias(libs.plugins.dotenv)
+    alias(rootLibs.plugins.architectury)
+    alias(rootLibs.plugins.architectury.loom) apply false
+    alias(rootLibs.plugins.dotenv)
     base
     id("dev.ms0503.mcserverautocloser.build.base")
     id("dev.ms0503.mcserverautocloser.build.common-parts") apply false

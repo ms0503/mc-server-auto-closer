@@ -27,9 +27,9 @@ repositories {
 
 dependencies {
     implementation(gradleApi())
-    implementation(libs.architectury.loom)
-    implementation(libs.dotenv.plugin)
-    implementation(libs.minotaur.plugin)
+    implementation(rootLibs.architectury.loom)
+    implementation(rootLibs.dotenv.plugin)
+    implementation(rootLibs.minotaur.plugin)
 }
 
 gradlePlugin {

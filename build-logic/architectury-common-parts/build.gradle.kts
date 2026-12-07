@@ -27,9 +27,9 @@ repositories {
 
 dependencies {
     implementation(gradleApi())
-    implementation(libs.architectury.loom)
-    implementation(libs.architectury.plugin)
-    implementation(libs.shadow.plugin)
+    implementation(rootLibs.architectury.loom)
+    implementation(rootLibs.architectury.plugin)
+    implementation(rootLibs.shadow.plugin)
 }
 
 gradlePlugin {

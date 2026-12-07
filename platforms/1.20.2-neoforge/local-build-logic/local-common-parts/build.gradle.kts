@@ -15,7 +15,7 @@ repositories {
 
 dependencies {
     implementation(gradleApi())
-    implementation(libs.kotlin.plugin)
+    implementation(rootLibs.kotlin.plugin)
 }
 
 gradlePlugin {

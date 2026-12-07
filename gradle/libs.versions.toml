@@ -14,7 +14,11 @@ version.ref = "dotenv"
 module = "org.jetbrains.kotlin:kotlin-gradle-plugin"
 version.ref = "kotlin"
 
-[libraries.minotaur]
+[libraries.kotlinx-coroutines-core]
+module = "org.jetbrains.kotlinx:kotlinx-coroutines-core"
+version.ref = "kotlinx-coroutines-core"
+
+[libraries.minotaur-plugin]
 module = "com.modrinth.minotaur:com.modrinth.minotaur.gradle.plugin"
 version.ref = "minotaur"
 
@@ -22,14 +26,27 @@ version.ref = "minotaur"
 module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin"
 version.ref = "shadow"
 
+[plugins.architectury]
+id = "architectury-plugin"
+version.ref = "architectury-plugin"
+
+[plugins.architectury-loom]
+id = "dev.architectury.loom"
+version.ref = "architectury-loom"
+
 [plugins.dotenv]
 id = "co.uzzu.dotenv.gradle"
 version.ref = "dotenv"
+
+[plugins.kotlin]
+id = "org.jetbrains.kotlin.jvm"
+version.ref = "kotlin"
 
 [versions]
 architectury-loom = "1.17-SNAPSHOT"
 architectury-plugin = "3.5-SNAPSHOT"
 dotenv = "4.+"
 kotlin = "2.5.0"
+kotlinx-coroutines-core = "1.11.0"
 minotaur = "2.+"
 shadow = "9.+"

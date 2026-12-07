@@ -4,8 +4,8 @@ import dev.ms0503.mcserverautocloser.build.Constants.VERSION
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    alias(libs.plugins.architectury)
-    alias(libs.plugins.architectury.loom)
+    alias(rootLibs.plugins.architectury)
+    alias(rootLibs.plugins.architectury.loom)
     id("dev.ms0503.mcserverautocloser.build.base")
     id("dev.ms0503.mcserverautocloser.build.common-parts")
     id("dev.ms0503.mcserverautocloser.build.architectury-common-parts")

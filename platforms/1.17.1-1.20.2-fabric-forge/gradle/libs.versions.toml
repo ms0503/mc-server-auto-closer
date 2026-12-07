@@ -10,18 +10,6 @@ version.ref = "architectury"
 module = "dev.architectury:architectury-forge"
 version.ref = "architectury"
 
-[libraries.architectury-loom]
-module = "dev.architectury.loom:dev.architectury.loom.gradle.plugin"
-version.ref = "architectury-loom"
-
-[libraries.architectury-plugin]
-module = "architectury-plugin:architectury-plugin.gradle.plugin"
-version.ref = "architectury-plugin"
-
-[libraries.dotenv-plugin]
-module = "co.uzzu.dotenv.gradle:co.uzzu.dotenv.gradle.gradle.plugin"
-version.ref = "dotenv"
-
 [libraries.fabric-loader]
 module = "net.fabricmc:fabric-loader"
 version.ref = "fabric-loader"
@@ -30,52 +18,12 @@ version.ref = "fabric-loader"
 module = "net.minecraftforge:forge"
 version.ref = "forge"
 
-[libraries.jetbrains-annotations]
-module = "org.jetbrains:annotations"
-version.ref = "jetbrains-annotations"
-
-[libraries.kotlin-plugin]
-module = "org.jetbrains.kotlin:kotlin-gradle-plugin"
-version.ref = "kotlin"
-
-[libraries.kotlinx-coroutines-core]
-module = "org.jetbrains.kotlinx:kotlinx-coroutines-core"
-version.ref = "kotlinx-coroutines-core"
-
 [libraries.minecraft]
 module = "com.mojang:minecraft"
 version.ref = "minecraft"
 
-[libraries.minotaur-plugin]
-module = "com.modrinth.minotaur:com.modrinth.minotaur.gradle.plugin"
-version.ref = "minotaur"
-
-[libraries.shadow-plugin]
-module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin"
-version.ref = "shadow"
-
-[plugins.architectury]
-id = "architectury-plugin"
-version.ref = "architectury-plugin"
-
-[plugins.architectury-loom]
-id = "dev.architectury.loom"
-version.ref = "architectury-loom"
-
-[plugins.dotenv]
-id = "co.uzzu.dotenv.gradle"
-version.ref = "dotenv"
-
 [versions]
 architectury = "2.10.12"
-architectury-loom = "1.17-SNAPSHOT"
-architectury-plugin = "3.5-SNAPSHOT"
-dotenv = "4.+"
 fabric-loader = "0.20.1"
 forge = "1.17.1-37.1.1"
-jetbrains-annotations = "26.+"
-kotlin = "2.5.0"
-kotlinx-coroutines-core = "1.11.0"
 minecraft = "1.17.1"
-minotaur = "2.+"
-shadow = "9.+"
