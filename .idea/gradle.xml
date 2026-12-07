@@ -20,6 +20,18 @@
                   <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" />
                 </projects>
               </build>
+              <build path="$PROJECT_DIR$/platforms/1.20.2-neoforge" name="MCServerAutoCloser-1.20.2-neoforge">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/common" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/neoforge" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic" name="local-build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic" />
+                </projects>
+              </build>
               <build path="$PROJECT_DIR$/build-logic" name="build-logic">
                 <projects>
                   <project path="$PROJECT_DIR$/build-logic" />
@@ -38,6 +50,10 @@
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/fabric" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/forge" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/common" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/neoforge" />
           </set>
         </option>
         <option name="resolveExternalAnnotations" value="true" />

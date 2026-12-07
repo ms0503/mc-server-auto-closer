@@ -1,0 +1,57 @@
+package dev.ms0503.mcserverautocloser.build
+
+import co.uzzu.dotenv.gradle.DotEnvRoot
+import com.modrinth.minotaur.ModrinthExtension
+import net.fabricmc.loom.task.RemapTaskConfiguration.REMAP_JAR_TASK_NAME
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.kotlin.dsl.assign
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.getByType
+import org.gradle.kotlin.dsl.project
+import org.gradle.kotlin.dsl.repositories
+
+class PlatformCommonPartsPlugin : Plugin<Project> {
+    override fun apply(project: Project) {
+        val env = project.extensions.getByType<DotEnvRoot>()
+        with(project) {
+            pluginManager.apply {
+                apply("com.modrinth.minotaur")
+            }
+            pluginManager.withPlugin("dev.architectury.loom") {
+                configure<ModrinthExtension> {
+                    uploadFile.set(tasks.named(REMAP_JAR_TASK_NAME))
+                }
+            }
+            val common = configurations.register("common") {
+                isCanBeConsumed = false
+                isCanBeResolved = true
+            }
+            repositories {
+                maven {
+                    name = "shedaniel"
+                    url = uri("https://maven.shedaniel.me")
+                }
+            }
+            dependencies {
+                common(project(configuration = "namedElements", path = ":common")) {
+                    isTransitive = false
+                }
+            }
+            tasks.named("modrinth") {
+                dependsOn(tasks.named("build"))
+            }
+            configure<ModrinthExtension> {
+                changelog = gradle.parent!!.rootProject.file("CHANGELOG.md").readText()
+                debugMode = false
+                gameVersions.addAll("1.17.1", "1.18", "1.18.1", "1.18.2", "1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4", "1.20", "1.20.1", "1.20.2")
+                projectId = providers.gradleProperty("modrinth_project_id")
+                syncBodyFrom = gradle.parent!!.rootProject.file("README.md").readText()
+                token = env.fetchOrNull("MODRINTH_TOKEN")
+                versionNumber = version.toString()
+                versionType = "release"
+            }
+        }
+    }
+}

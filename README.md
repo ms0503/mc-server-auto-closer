@@ -27,6 +27,7 @@ This is a mod that automatically shuts down the Minecraft server if it remains u
   - 9.0.8 or later (1.20.1)
   - 10.0.7 or later (1.20.2 with Fabric)
   - 10.0.8 or later (1.20.2 with Forge)
+  - 10.0.11 or later (1.20.2 with NeoForge)
 - Additional dependencies per mod loader below
 
 ### Fabric
@@ -57,6 +58,11 @@ This is a mod that automatically shuts down the Minecraft server if it remains u
   - 1.20-46.0.1 or later (1.20)
   - 1.20.1-47.0.0 or later (1.20.1)
   - 1.20.2-48.0.0 or later (1.20.2)
+
+### NeoForge
+
+- NeoForge
+  - 20.2.21-beta or later (1.20.2)
 
 ## Configuration
 

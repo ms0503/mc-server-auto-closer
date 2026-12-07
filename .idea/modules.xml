@@ -9,6 +9,10 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.17.1-1.20.2-fabric-forge/fabric/1_17_1-1_20_2-fabric-forge.fabric.test.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.17.1-1.20.2-fabric-forge/fabric/1_17_1-1_20_2-fabric-forge.fabric.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.17.1-1.20.2-fabric-forge/forge/1_17_1-1_20_2-fabric-forge.forge.main.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.17.1-1.20.2-fabric-forge/forge/1_17_1-1_20_2-fabric-forge.forge.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.17.1-1.20.2-fabric-forge/forge/1_17_1-1_20_2-fabric-forge.forge.test.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.17.1-1.20.2-fabric-forge/forge/1_17_1-1_20_2-fabric-forge.forge.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/common/1_20_2-neoforge.common.main.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/common/1_20_2-neoforge.common.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/common/1_20_2-neoforge.common.test.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/common/1_20_2-neoforge.common.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/neoforge/1_20_2-neoforge.neoforge.main.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/neoforge/1_20_2-neoforge.neoforge.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/neoforge/1_20_2-neoforge.neoforge.test.iml" filepath="$PROJECT_DIR$/.idea/modules/platforms/1.20.2-neoforge/neoforge/1_20_2-neoforge.neoforge.test.iml" />
     </modules>
   </component>
 </project>
