@@ -1,5 +1,6 @@
 import dev.ms0503.mcserverautocloser.build.Constants.MOD_ID
 import dev.ms0503.mcserverautocloser.build.Constants.MOD_NAME
+import dev.ms0503.mcserverautocloser.build.Constants.VERSION
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -27,8 +28,7 @@ dependencies {
     minecraft(libs.minecraft)
     modImplementation(libs.architectury)
     modImplementation(libs.fabric.loader)
-    implementation(kotlin("stdlib"))
-    implementation(libs.kotlinx.coroutines.core)
+    implementation("dev.ms0503:MCServerAutoCloser-core:${VERSION}")
 }
 
 tasks.register<Copy>("expandInfo") {

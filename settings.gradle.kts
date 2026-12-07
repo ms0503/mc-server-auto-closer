@@ -10,5 +10,6 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
+includeBuild("core")
 includeBuild("platforms/1.17.1-1.20.2-fabric-forge")
 includeBuild("platforms/1.20.2-neoforge")

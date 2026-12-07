@@ -8,8 +8,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
-import dev.architectury.platform.Platform
-import dev.ms0503.mcserverautocloser.MCSACInfo.MOD_ID
+import dev.ms0503.mcserverautocloser.api.IConfigFileProvider
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileInputStream
@@ -29,13 +28,18 @@ class MCSACConfig {
             .serializeNulls()
             .setPrettyPrinting()
             .create()
+        private lateinit var configFileProvider: IConfigFileProvider
 
-        val config: MCSACConfig by lazy { loadFromFile(Platform.getConfigFolder().resolve("${MOD_ID}.json").toFile()) }
+        val config: MCSACConfig by lazy { loadFromFile(this.configFileProvider.getConfigFile()) }
+
+        fun init(configFileProvider: IConfigFileProvider) {
+            this.configFileProvider = configFileProvider
+        }
 
         fun loadFromFile(file: File): MCSACConfig {
             val config = if(file.exists()) {
                 BufferedReader(InputStreamReader(FileInputStream(file), StandardCharsets.UTF_8)).use { reader ->
-                    gson.fromJson(reader, MCSACConfig::class.java)
+                    this.gson.fromJson(reader, MCSACConfig::class.java)
                 }
             } else {
                 MCSACConfig()
@@ -46,7 +50,7 @@ class MCSACConfig {
 
         fun saveToFile(file: File, config: MCSACConfig) {
             OutputStreamWriter(FileOutputStream(file), StandardCharsets.UTF_8).use { writer ->
-                gson.toJson(config, writer)
+                this.gson.toJson(config, writer)
             }
         }
     }

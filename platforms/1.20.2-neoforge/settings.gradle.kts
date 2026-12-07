@@ -25,5 +25,6 @@ plugins {
 
 rootProject.name = "MCServerAutoCloser-1.20.2-neoforge"
 
+includeBuild("../../core")
 include("common")
 include("neoforge")

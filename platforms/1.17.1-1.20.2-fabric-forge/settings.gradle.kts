@@ -25,6 +25,7 @@ plugins {
 
 rootProject.name = "MCServerAutoCloser-1.17.1-1.20.2-fabric-forge"
 
+includeBuild("../../core")
 include("common")
 include("fabric")
 include("forge")
