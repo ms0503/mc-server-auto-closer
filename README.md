@@ -13,17 +13,50 @@ This is a mod that automatically shuts down the Minecraft server if it remains u
 
 ## Dependencies
 
-- Minecraft 1.20 - 1.20.1
-- Architectury API 9.0.6 or later
+- Minecraft 1.17.1 - 1.20.2
+- Architectury API
+  - 2.10.10 or later (1.17.1)
+  - 3.9.62 or later (1.18 - 1.18.1)
+  - 4.4.61 or later (1.18.2)
+  - 5.5.16 or later (1.19)
+  - 6.0.34 or later (1.19.1)
+  - 6.0.37 or later (1.19.2)
+  - 7.0.63 or later (1.19.3)
+  - 8.1.73 or later (1.19.4)
+  - 9.0.6 or later (1.20)
+  - 9.0.8 or later (1.20.1)
+  - 10.0.7 or later (1.20.2 with Fabric)
+  - 10.0.8 or later (1.20.2 with Forge)
 - Additional dependencies per mod loader below
 
 ### Fabric
 
-- Fabric Loader 0.14.21 or later
+- Fabric Loader
+  - 0.12.6 or later (1.17.1)
+  - 0.13.0 or later (1.18 - 1.18.1)
+  - 0.13.2 or later (1.18.2)
+  - 0.14.6 or later (1.19)
+  - 0.14.8 or later (1.19.1 - 1.19.2)
+  - 0.14.10 or later (1.19.3)
+  - 0.14.14 or later (1.19.4)
+  - 0.14.21 or later (1.20 - 1.20.1)
+  - 0.14.22 or later (1.20.2)
 
 ### Forge
 
-- Forge 1.20-46.0.1 or later
+- Forge
+  - 1.17.1-37.0.89 or later (1.17.1)
+  - 1.18-38.0.17 or later (1.18)
+  - 1.18.1-39.0.0 or later (1.18.1)
+  - 1.18.2-40.0.0 or later (1.18.2)
+  - 1.19-41.0.1 or later (1.19)
+  - 1.19.1-42.0.0 or later (1.19.1)
+  - 1.19.2-43.0.0 or later (1.19.2)
+  - 1.19.3-44.0.0 or later (1.19.3)
+  - 1.19.4-45.0.0 or later (1.19.4)
+  - 1.20-46.0.1 or later (1.20)
+  - 1.20.1-47.0.0 or later (1.20.1)
+  - 1.20.2-48.0.0 or later (1.20.2)
 
 ## Configuration
 
