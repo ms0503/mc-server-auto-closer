@@ -1,0 +1,21 @@
+[libraries.architectury-loom]
+module = "dev.architectury.loom:dev.architectury.loom.gradle.plugin"
+version.ref = "architectury-loom"
+
+[libraries.dotenv-plugin]
+module = "co.uzzu.dotenv.gradle:co.uzzu.dotenv.gradle.gradle.plugin"
+version.ref = "dotenv"
+
+[libraries.kotlin-plugin]
+module = "org.jetbrains.kotlin:kotlin-gradle-plugin"
+version.ref = "kotlin"
+
+[libraries.minotaur-plugin]
+module = "com.modrinth.minotaur:com.modrinth.minotaur.gradle.plugin"
+version.ref = "minotaur"
+
+[versions]
+architectury-loom = "1.17-SNAPSHOT"
+dotenv = "4.+"
+kotlin = "2.5.0"
+minotaur = "2.+"

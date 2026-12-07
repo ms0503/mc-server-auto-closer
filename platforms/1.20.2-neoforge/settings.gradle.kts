@@ -20,7 +20,7 @@ pluginManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.+"
 }
 
 rootProject.name = "MCServerAutoCloser-1.20.2-neoforge"
