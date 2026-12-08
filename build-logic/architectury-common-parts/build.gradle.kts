@@ -5,7 +5,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "dev.ms0503.mcserverautocloser.build"
+group = "dev.ms0503"
 version = "1.0-SNAPSHOT"
 
 repositories {

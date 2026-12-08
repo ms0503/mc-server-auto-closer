@@ -17,6 +17,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.+"
 }
 
+includeBuild("../../../build-logic")
 include("MCServerAutoCloser-1.17.1-1.20.2-fabric-forge-build-logic-local-common-parts")
 include("MCServerAutoCloser-1.17.1-1.20.2-fabric-forge-build-logic-platform-common-parts")
 project(":MCServerAutoCloser-1.17.1-1.20.2-fabric-forge-build-logic-local-common-parts").projectDir = file("local-common-parts")

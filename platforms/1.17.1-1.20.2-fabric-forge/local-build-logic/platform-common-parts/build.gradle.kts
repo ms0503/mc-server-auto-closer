@@ -5,7 +5,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "dev.ms0503.mcserverautocloser.build"
+group = "dev.ms0503"
 version = "1.0-SNAPSHOT"
 
 repositories {
@@ -26,6 +26,7 @@ repositories {
 }
 
 dependencies {
+    implementation("dev.ms0503:MCServerAutoCloser-build-logic-base:1.0-SNAPSHOT")
     implementation(gradleApi())
     implementation(rootLibs.architectury.loom)
     implementation(rootLibs.dotenv.plugin)

@@ -2,6 +2,8 @@ package dev.ms0503.mcserverautocloser.build
 
 import co.uzzu.dotenv.gradle.DotEnvRoot
 import com.modrinth.minotaur.ModrinthExtension
+import dev.ms0503.mcserverautocloser.build.Helpers.findRepositoryRoot
+import java.io.File
 import net.fabricmc.loom.task.RemapTaskConfiguration.REMAP_JAR_TASK_NAME
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -43,11 +45,11 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
                 dependsOn(tasks.named("build"))
             }
             configure<ModrinthExtension> {
-                changelog = gradle.parent!!.rootProject.file("CHANGELOG.md").readText()
+                changelog = File(findRepositoryRoot(projectDir), "CHANGELOG.md").readText()
                 debugMode = false
                 gameVersions.addAll("1.17.1", "1.18", "1.18.1", "1.18.2", "1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4", "1.20", "1.20.1", "1.20.2")
                 projectId = providers.gradleProperty("modrinth_project_id")
-                syncBodyFrom = gradle.parent!!.rootProject.file("README.md").readText()
+                syncBodyFrom = File(findRepositoryRoot(projectDir), "README.md").readText()
                 token = env.fetchOrNull("MODRINTH_TOKEN")
                 versionNumber = version.toString()
                 versionType = "release"

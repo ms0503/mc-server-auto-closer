@@ -6,9 +6,10 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.SHAD
 import com.github.jengelman.gradle.plugins.shadow.transformers.KotlinModuleMetadataTransformer
 import dev.ms0503.mcserverautocloser.build.Constants.ARCHIVES_NAME
 import dev.ms0503.mcserverautocloser.build.Constants.DESCRIPTION
+import dev.ms0503.mcserverautocloser.build.Helpers.findRepositoryRoot
+import java.io.File
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.plugins.BasePluginExtension
 import org.gradle.api.plugins.JavaPluginExtension
@@ -101,7 +102,7 @@ class CommonPartsPlugin : Plugin<Project> {
                 repositories {
                     maven {
                         name = "build"
-                        url = gradle.parent!!.rootProject.layout.buildDirectory.dir("repo").map { it.asFile.toURI() }.get()
+                        url = File(findRepositoryRoot(projectDir), "build/repo").toURI()
                     }
                 }
             }
