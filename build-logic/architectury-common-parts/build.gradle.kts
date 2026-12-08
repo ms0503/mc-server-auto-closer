@@ -27,6 +27,7 @@ repositories {
 
 dependencies {
     implementation(gradleApi())
+    implementation(project(":MCServerAutoCloser-build-logic-base"))
     implementation(rootLibs.architectury.loom)
     implementation(rootLibs.architectury.plugin)
     implementation(rootLibs.shadow.plugin)

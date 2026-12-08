@@ -31,6 +31,7 @@ dependencies {
     implementation(rootLibs.architectury.loom)
     implementation(rootLibs.dotenv.plugin)
     implementation(rootLibs.minotaur.plugin)
+    implementation(rootLibs.shadow.plugin)
 }
 
 gradlePlugin {

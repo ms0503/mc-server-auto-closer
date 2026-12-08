@@ -8,6 +8,7 @@ plugins {
     alias(rootLibs.plugins.architectury.loom)
     id("dev.ms0503.mcserverautocloser.build.base")
     id("dev.ms0503.mcserverautocloser.build.common-parts")
+    id("dev.ms0503.mcserverautocloser.build.once-common-parts")
     id("dev.ms0503.mcserverautocloser.build.architectury-common-parts")
     id("dev.ms0503.mcserverautocloser.build.local-common-parts")
 }
@@ -28,7 +29,6 @@ dependencies {
     minecraft(libs.minecraft)
     modImplementation(libs.architectury)
     modImplementation(libs.fabric.loader)
-    implementation("dev.ms0503:MCServerAutoCloser-core:${VERSION}")
 }
 
 tasks.register<Copy>("expandInfo") {

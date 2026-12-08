@@ -42,6 +42,7 @@
                   <project path="$PROJECT_DIR$/build-logic/architectury-common-parts" />
                   <project path="$PROJECT_DIR$/build-logic/base" />
                   <project path="$PROJECT_DIR$/build-logic/common-parts" />
+                  <project path="$PROJECT_DIR$/build-logic/once-common-parts" />
                 </projects>
               </build>
               <build path="$PROJECT_DIR$/core" name="MCServerAutoCloser-core">
@@ -60,6 +61,7 @@
             <option value="$PROJECT_DIR$/build-logic/architectury-common-parts" />
             <option value="$PROJECT_DIR$/build-logic/base" />
             <option value="$PROJECT_DIR$/build-logic/common-parts" />
+            <option value="$PROJECT_DIR$/build-logic/once-common-parts" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/common" />
