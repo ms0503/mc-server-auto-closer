@@ -13,56 +13,28 @@ This is a mod that automatically shuts down the Minecraft server if it remains u
 
 ## Dependencies
 
-- Minecraft 1.17.1 - 1.20.2
-- Architectury API
-  - 2.10.10 or later (1.17.1)
-  - 3.9.62 or later (1.18 - 1.18.1)
-  - 4.4.61 or later (1.18.2)
-  - 5.5.16 or later (1.19)
-  - 6.0.34 or later (1.19.1)
-  - 6.0.37 or later (1.19.2)
-  - 7.0.63 or later (1.19.3)
-  - 8.1.73 or later (1.19.4)
-  - 9.0.6 or later (1.20)
-  - 9.0.8 or later (1.20.1)
-  - 10.0.7 or later (1.20.2 with Fabric)
-  - 10.0.8 or later (1.20.2 with Forge)
-  - 10.0.11 or later (1.20.2 with NeoForge)
-- Additional dependencies per mod loader below
+- Minecraft 1.7.10 and 1.17.1 - 1.20.2
+- Additional dependencies per minecraft version below
 
-### Fabric
+|Minecraft|Architectury API|Fabric Loader (*1)|Forge (*2)|NeoForge (*3)|
+|:-:|:-:|:-:|:-:|:-:|
+|1.7.10|-|-|10.13.2.1300 or later|-|
+|1.17.1|2.10.10 or later|0.12.6 or later|37.0.89 or later|-|
+|1.18|3.9.62 or later|0.13.0 or later|38.0.17 or later|-|
+|1.18.1|3.9.62 or later|0.13.0 or later|39.0.0 or later|-|
+|1.18.2|4.4.61 or later|0.13.2 or later|40.0.0 or later|-|
+|1.19|5.5.16 or later|0.14.6 or later|41.0.1 or later|-|
+|1.19.1|6.0.34 or later|0.14.8 or later|42.0.0 or later|-|
+|1.19.2|6.0.37 or later|0.14.8 or later|43.0.0 or later|-|
+|1.19.3|7.0.63 or later|0.14.10 or later|44.0.0 or later|-|
+|1.19.4|8.1.73 or later|0.14.14 or later|45.0.0 or later|-|
+|1.20|9.0.6 or later|0.14.21 or later|46.0.1 or later|-|
+|1.20.1|9.0.8 or later|0.14.21 or later|47.0.0 or later|-|
+|1.20.2|10.0.7 or later|0.14.22 or later|48.0.0 or later|20.2.21-beta or later|
 
-- Fabric Loader
-  - 0.12.6 or later (1.17.1)
-  - 0.13.0 or later (1.18 - 1.18.1)
-  - 0.13.2 or later (1.18.2)
-  - 0.14.6 or later (1.19)
-  - 0.14.8 or later (1.19.1 - 1.19.2)
-  - 0.14.10 or later (1.19.3)
-  - 0.14.14 or later (1.19.4)
-  - 0.14.21 or later (1.20 - 1.20.1)
-  - 0.14.22 or later (1.20.2)
-
-### Forge
-
-- Forge
-  - 1.17.1-37.0.89 or later (1.17.1)
-  - 1.18-38.0.17 or later (1.18)
-  - 1.18.1-39.0.0 or later (1.18.1)
-  - 1.18.2-40.0.0 or later (1.18.2)
-  - 1.19-41.0.1 or later (1.19)
-  - 1.19.1-42.0.0 or later (1.19.1)
-  - 1.19.2-43.0.0 or later (1.19.2)
-  - 1.19.3-44.0.0 or later (1.19.3)
-  - 1.19.4-45.0.0 or later (1.19.4)
-  - 1.20-46.0.1 or later (1.20)
-  - 1.20.1-47.0.0 or later (1.20.1)
-  - 1.20.2-48.0.0 or later (1.20.2)
-
-### NeoForge
-
-- NeoForge
-  - 20.2.21-beta or later (1.20.2)
+*1: Only when using Fabric\
+*2: Only when using Forge\
+*3: Only when using NeoForge
 
 ## Configuration
 

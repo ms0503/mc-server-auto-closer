@@ -1,6 +1,7 @@
 {
   bashNonInteractive,
   curl,
+  gnugrep,
   jq,
   lib,
   temurin-bin-17,
@@ -14,6 +15,7 @@ let
     builtins.replaceStrings [
       "@bash@"
       "@curl@"
+      "@grep@"
       "@jq@"
       "@java17@"
       "@java21@"
@@ -24,6 +26,7 @@ let
     <| [
       bashNonInteractive
       curl
+      gnugrep
       jq
       temurin-bin-17
       temurin-bin-21

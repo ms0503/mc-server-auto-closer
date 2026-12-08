@@ -2,10 +2,5 @@
 module = "com.google.code.gson:gson"
 version.ref = "gson"
 
-[libraries.slf4j]
-module = "org.slf4j:slf4j-api"
-version.ref = "slf4j"
-
 [versions]
 gson = "2.+"
-slf4j = "1.+"

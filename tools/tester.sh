@@ -186,18 +186,25 @@ _setup_fabric_server() {
     local loader_ver
     local java_ver
     local mc_ver
+    local jvm_args
     mc_ver_release=$1
     mc_ver_major=$2
     mc_ver_minor=$3
     loader_ver=$4
     java_ver=$(_get_java_version "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor")
     mc_ver=$mc_ver_release.$mc_ver_major${mc_ver_minor:+".$mc_ver_minor"}
+    if [[ $java_ver -lt 9 ]]; then
+        # shellcheck disable=SC2016
+        jvm_args='$("@grep@" -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
+    else
+        jvm_args=@user_jvm_args.txt
+    fi
     "@curl@" -fsSLOJ "https://meta.fabricmc.net/v2/versions/loader/$mc_ver/$loader_ver/1.1.2/server/jar"
     printf "eula=true\n" >eula.txt
     {
         printf "#!/usr/bin/env bash\n"
         printf "set -euo pipefail\n"
-        printf "\"%s\" @user_jvm_args.txt -jar \"fabric-server-mc.%s-loader.%s-launcher.1.1.2.jar\" \"\$@\"\n" "$(_get_java_executable "$java_ver")" "$mc_ver" "$loader_ver"
+        printf "\"%s\" %s -jar \"fabric-server-mc.%s-loader.%s-launcher.1.1.2.jar\" \"\$@\"\n" "$(_get_java_executable "$java_ver")" "$jvm_args" "$mc_ver" "$loader_ver"
     } >run.sh
     chmod a+x run.sh
     _create_jvm_args "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" >user_jvm_args.txt
@@ -211,6 +218,7 @@ _setup_forge_server() {
     local loader_ver
     local java_ver
     local mc_ver
+    local jvm_args
     local server_file
     mc_ver_release=$1
     mc_ver_major=$2
@@ -218,6 +226,12 @@ _setup_forge_server() {
     loader_ver=$4
     java_ver=$(_get_java_version "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor")
     mc_ver=$mc_ver_release.$mc_ver_major${mc_ver_minor:+".$mc_ver_minor"}
+    if [[ $java_ver -lt 9 ]]; then
+        # shellcheck disable=SC2016
+        jvm_args='$("@grep@" -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
+    else
+        jvm_args=@user_jvm_args.txt
+    fi
     "@curl@" -fsSLOJ "https://maven.minecraftforge.net/net/minecraftforge/forge/$mc_ver-$loader_ver/forge-$mc_ver-$loader_ver-installer.jar"
     "@java25@" -jar "forge-$mc_ver-$loader_ver-installer.jar" --installServer .
     printf "eula=true\n" >eula.txt
@@ -234,7 +248,7 @@ _setup_forge_server() {
         {
             printf "#!/usr/bin/env bash\n"
             printf "set -euo pipefail\n"
-            printf "\"%s\" @user_jvm_args.txt -jar \"%s\" \"\$@\"\n" "$(_get_java_executable "$java_ver")" "$server_file"
+            printf "\"%s\" %s -jar \"%s\" \"\$@\"\n" "$(_get_java_executable "$java_ver")" "$jvm_args" "$server_file"
         } >run.sh
         chmod a+x run.sh
     fi
@@ -270,12 +284,19 @@ _setup_quilt_server() {
     local loader_ver
     local java_ver
     local mc_ver
+    local jvm_args
     mc_ver_release=$1
     mc_ver_major=$2
     mc_ver_minor=$3
     loader_ver=$4
     java_ver=$(_get_java_version "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor")
     mc_ver=$mc_ver_release.$mc_ver_major${mc_ver_minor:+".$mc_ver_minor"}
+    if [[ $java_ver -lt 9 ]]; then
+        # shellcheck disable=SC2016
+        jvm_args='$("@grep@" -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
+    else
+        jvm_args=@user_jvm_args.txt
+    fi
     "@curl@" -fsSLOJ "https://quiltmc.org/api/v1/download-latest-installer/java-universal"
     # --create-scripts option does not work
     "@java25@" -jar quilt-installer-*.jar install server "$mc_ver" "$loader_ver" --download-server --install-dir=.
@@ -283,7 +304,7 @@ _setup_quilt_server() {
     {
         printf "#!/usr/bin/env bash\n"
         printf "set -euo pipefail\n"
-        printf "\"%s\" @user_jvm_args.txt -jar quilt-server-launch.jar \"\$@\"\n" "$(_get_java_executable "$java_ver")"
+        printf "\"%s\" %s -jar quilt-server-launch.jar \"\$@\"\n" "$(_get_java_executable "$java_ver")" "$jvm_args"
     } >run.sh
     chmod a+x run.sh
     _create_jvm_args "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" >user_jvm_args.txt
@@ -339,10 +360,14 @@ if [[ -n ${architectury_ver:-} ]]; then
 fi
 printf "==== Copy MCSAC\n"
 if [[ ${mc_ver_arr[0]} = 1 ]]; then
-    if [[ $loader = quilt ]]; then
-        cp "$mcsac_dir/platforms/$mcsac_platform/fabric/build/libs/MCServerAutoCloser-fabric-$mcsac_ver.jar" .
+    if [[ ${mc_ver_arr[1]} -lt 16 || (${mc_ver_arr[1]} = 16 && ${mc_ver_arr[2]} -lt 5) ]]; then
+        cp "$mcsac_dir/platforms/$mcsac_platform/build/libs/MCServerAutoCloser-$mcsac_ver.jar" .
     else
-        cp "$mcsac_dir/platforms/$mcsac_platform/$loader/build/libs/MCServerAutoCloser-$loader-$mcsac_ver.jar" .
+        if [[ $loader = quilt ]]; then
+            cp "$mcsac_dir/platforms/$mcsac_platform/fabric/build/libs/MCServerAutoCloser-fabric-$mcsac_ver.jar" .
+        else
+            cp "$mcsac_dir/platforms/$mcsac_platform/$loader/build/libs/MCServerAutoCloser-$loader-$mcsac_ver.jar" .
+        fi
     fi
 else
     cp "$mcsac_dir/platforms/$mcsac_platform/build/libs/MCServerAutoCloser-$mcsac_ver.jar" .

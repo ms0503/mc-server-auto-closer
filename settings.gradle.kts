@@ -11,5 +11,6 @@ plugins {
 }
 
 includeBuild("core")
+includeBuild("platforms/1.7.10-forge")
 includeBuild("platforms/1.17.1-1.20.2-fabric-forge")
 includeBuild("platforms/1.20.2-neoforge")

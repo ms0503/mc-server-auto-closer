@@ -36,6 +36,11 @@
                   <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/platform-common-parts" />
                 </projects>
               </build>
+              <build path="$PROJECT_DIR$/platforms/1.7.10-forge" name="MCServerAutoCloser-1.7.10-forge">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.7.10-forge" />
+                </projects>
+              </build>
               <build path="$PROJECT_DIR$/build-logic" name="build-logic">
                 <projects>
                   <project path="$PROJECT_DIR$/build-logic" />
@@ -76,6 +81,7 @@
             <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/local-common-parts" />
             <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/platform-common-parts" />
             <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/neoforge" />
+            <option value="$PROJECT_DIR$/platforms/1.7.10-forge" />
           </set>
         </option>
         <option name="resolveExternalAnnotations" value="true" />

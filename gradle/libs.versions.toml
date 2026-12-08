@@ -26,6 +26,10 @@ version.ref = "minotaur"
 module = "com.gradleup.shadow:com.gradleup.shadow.gradle.plugin"
 version.ref = "shadow"
 
+[libraries.slf4j]
+module = "org.slf4j:slf4j-api"
+version.ref = "slf4j"
+
 [plugins.architectury]
 id = "architectury-plugin"
 version.ref = "architectury-plugin"
@@ -38,15 +42,25 @@ version.ref = "architectury-loom"
 id = "co.uzzu.dotenv.gradle"
 version.ref = "dotenv"
 
+[plugins.idea-ext]
+id = "org.jetbrains.gradle.plugin.idea-ext"
+version.ref = "idea-ext"
+
 [plugins.kotlin]
 id = "org.jetbrains.kotlin.jvm"
 version.ref = "kotlin"
+
+[plugins.minotaur]
+id = "com.modrinth.minotaur"
+version.ref = "minotaur"
 
 [versions]
 architectury-loom = "1.17-SNAPSHOT"
 architectury-plugin = "3.5-SNAPSHOT"
 dotenv = "4.+"
+idea-ext = "1.+"
 kotlin = "2.5.0"
 kotlinx-coroutines-core = "1.11.0"
 minotaur = "2.+"
 shadow = "9.+"
+slf4j = "1.+"

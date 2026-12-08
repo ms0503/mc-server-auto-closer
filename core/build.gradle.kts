@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    api(libs.slf4j)
+    api(rootLibs.slf4j)
     implementation(kotlin("stdlib"))
     implementation(libs.gson)
     implementation(rootLibs.kotlinx.coroutines.core)

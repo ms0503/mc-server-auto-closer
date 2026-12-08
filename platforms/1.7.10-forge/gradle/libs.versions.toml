@@ -1,0 +1,6 @@
+[plugins.rfg]
+id = "com.gtnewhorizons.retrofuturagradle"
+version.ref = "rfg"
+
+[versions]
+rfg = "2.+"
