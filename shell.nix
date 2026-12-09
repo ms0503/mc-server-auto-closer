@@ -1,6 +1,6 @@
 (import (
   let
-    lock = ./flake.lock |> builtins.readFile |> builtins.fromJSON;
+    lock = builtins.fromJSON (builtins.readFile ./flake.lock);
     nodeName = lock.nodes.root.inputs.flake-compat;
   in
   fetchTarball {
@@ -10,4 +10,3 @@
         or "https://github.com/NixOS/flake-compat/archive/${lock.nodes.${nodeName}.locked.rev}.tar.gz";
   }
 ) { src = ./.; }).shellNix
-# vim: et sw=2

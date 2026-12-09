@@ -1,5 +1,4 @@
 {
-    "schemaVersion": 1,
     "authors": [
         "Sora Tonami"
     ],
@@ -50,5 +49,6 @@
     "license": "MIT",
     "mixins": [],
     "name": "${mod_name}",
+    "schemaVersion": 1,
     "version": "${version}"
 }

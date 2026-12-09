@@ -8,30 +8,55 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
       url = "github:hercules-ci/flake-parts";
     };
+    git-hooks = {
+      inputs = {
+        flake-compat.follows = "";
+        nixpkgs.follows = "nixpkgs";
+      };
+      url = "github:cachix/git-hooks.nix";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems = {
       flake = false;
       url = "github:nix-systems/default";
     };
+    treefmt-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:numtide/treefmt-nix";
+    };
+  };
+  nixConfig = {
+    experimental-features = [
+      "flakes"
+      "nix-command"
+      "pipe-operators"
+    ];
+    substituters = [
+      "https://cache.nixos.org"
+      "https://ms0503.cachix.org"
+      "https://nix-community.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "ms0503.cachix.org-1:Cc2mXpepZr7O9aFcRj5jq3mIcvdUPp85sLFuQj+IKbM="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
   };
   outputs =
-    inputs@{ flake-parts, systems, ... }:
+    inputs@{
+      flake-parts,
+      git-hooks,
+      systems,
+      treefmt-nix,
+      ...
+    }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      perSystem = { self', pkgs, ... }: {
-        devShells.default = pkgs.mkShell {
-          JAVA_HOME = pkgs.temurin-bin-25;
-          packages = builtins.concatLists [
-            (with pkgs; [
-              awscli2
-              gh
-              temurin-bin-25
-            ])
-            (with self'.packages; [
-              publisher
-              tester
-            ])
-          ];
-        };
+      imports = [
+        (git-hooks.flakeModule or { })
+        (treefmt-nix.flakeModule or { })
+        ./tools/shell
+      ];
+      perSystem = { pkgs, ... }: {
         packages = {
           publisher = pkgs.callPackage ./tools/publisher.nix { };
           tester = pkgs.callPackage ./tools/tester.nix { };
@@ -40,4 +65,3 @@
       systems = import systems;
     };
 }
-# vim: et sw=2

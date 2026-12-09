@@ -1,5 +1,5 @@
 #!@bash@
-# shellcheck disable=SC2239
+# shellcheck disable=SC1008,SC2239 shell=bash
 set -euo pipefail
 
 _help() {

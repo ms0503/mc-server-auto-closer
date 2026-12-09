@@ -10,4 +10,3 @@ in
 |> builtins.readFile
 |> substituteVars
 |> writeScriptBin "publish"
-# vim: et sw=2

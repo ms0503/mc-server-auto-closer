@@ -1,15 +1,11 @@
 [
     {
-        "authorList": [
-            "Sora Tonami"
-        ],
+        "authorList": ["Sora Tonami"],
         "description": "${description}",
         "mcversion": "1.7.10",
         "modid": "${mod_id}",
         "name": "${mod_name}",
-        "requiredMods": [
-            "Forge@[10.13.2.1300,)"
-        ],
+        "requiredMods": ["Forge@[10.13.2.1300,)"],
         "url": "https://github.com/ms0503/mc-server-auto-closer",
         "useDependencyInformation": true,
         "version": "${version}"

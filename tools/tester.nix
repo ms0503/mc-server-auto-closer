@@ -38,4 +38,3 @@ in
 |> builtins.readFile
 |> substituteVars
 |> writeScriptBin "run-test"
-# vim: et sw=2
