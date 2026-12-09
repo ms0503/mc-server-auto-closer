@@ -7,6 +7,11 @@
         <compositeConfiguration>
           <compositeBuild compositeDefinitionSource="SCRIPT">
             <builds>
+              <build path="$PROJECT_DIR$/platforms/1.12.2-forge" name="MCServerAutoCloser-1.12.2-forge">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.12.2-forge" />
+                </projects>
+              </build>
               <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" name="MCServerAutoCloser-1.17.1-1.20.2-fabric-forge">
                 <projects>
                   <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
@@ -68,6 +73,7 @@
             <option value="$PROJECT_DIR$/build-logic/common-parts" />
             <option value="$PROJECT_DIR$/build-logic/once-common-parts" />
             <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/platforms/1.12.2-forge" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/common" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/fabric" />

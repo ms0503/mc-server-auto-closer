@@ -1,0 +1,16 @@
+[libraries.forge]
+module = "net.minecraftforge:forge"
+version.ref = "forge"
+
+[plugins.forge-gradle]
+id = "net.minecraftforge.gradle"
+version.ref = "forge-gradle"
+
+[plugins.forge-renamer]
+id = "net.minecraftforge.renamer"
+version.ref = "forge-renamer"
+
+[versions]
+forge = "1.12.2-14.23.5.2864"
+forge-gradle = "7.+"
+forge-renamer = "1.+"

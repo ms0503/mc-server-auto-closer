@@ -14,12 +14,13 @@ unattended for a set period of time.
 
 ## Dependencies
 
-- Minecraft 1.7.10 and 1.17.1 - 1.20.2
+- Minecraft 1.7.10, 1.12.2 and 1.17.1 - 1.20.2
 - Additional dependencies per minecraft version below
 
 | Minecraft | Architectury API | Fabric Loader (\*1) |      Forge (\*2)      |    NeoForge (\*3)     |
 | :-------: | :--------------: | :-----------------: | :-------------------: | :-------------------: |
 |  1.7.10   |        -         |          -          | 10.13.2.1300 or later |           -           |
+|  1.12.2   |        -         |          -          | 14.23.0.2486 or later |           -           |
 |  1.17.1   | 2.10.10 or later |   0.12.6 or later   |   37.0.89 or later    |           -           |
 |   1.18    | 3.9.62 or later  |   0.13.0 or later   |   38.0.17 or later    |           -           |
 |  1.18.1   | 3.9.62 or later  |   0.13.0 or later   |    39.0.0 or later    |           -           |
