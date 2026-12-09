@@ -1,12 +1,15 @@
 {
-  bashNonInteractive,
-  lib,
-  writeScriptBin,
+  awscli2,
+  gh,
+  uutils-sed,
+  writeShellApplication,
 }:
-let
-  substituteVars = builtins.replaceStrings [ "@bash@" ] [ (lib.getExe bashNonInteractive) ];
-in
-./publisher.sh
-|> builtins.readFile
-|> substituteVars
-|> writeScriptBin "publish"
+writeShellApplication {
+  name = "publish";
+  runtimeInputs = [
+    awscli2
+    gh
+    uutils-sed
+  ];
+  text = builtins.readFile ./publisher.sh;
+}

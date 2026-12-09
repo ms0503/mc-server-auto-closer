@@ -1,40 +1,25 @@
 {
-  bashNonInteractive,
   curl,
   gnugrep,
   jq,
-  lib,
   temurin-bin-17,
   temurin-bin-21,
   temurin-bin-25,
   temurin-bin-8,
-  writeScriptBin,
+  writeShellApplication,
 }:
-let
-  substituteVars =
-    builtins.replaceStrings [
-      "@bash@"
-      "@curl@"
-      "@grep@"
-      "@jq@"
-      "@java17@"
-      "@java21@"
-      "@java25@"
-      "@java8@"
-    ]
-    <| builtins.map lib.getExe
-    <| [
-      bashNonInteractive
-      curl
-      gnugrep
-      jq
-      temurin-bin-17
-      temurin-bin-21
-      temurin-bin-25
-      temurin-bin-8
-    ];
-in
-./tester.sh
-|> builtins.readFile
-|> substituteVars
-|> writeScriptBin "run-test"
+writeShellApplication {
+  name = "run-test";
+  runtimeEnv = {
+    JAVA17_HOME = temurin-bin-17;
+    JAVA21_HOME = temurin-bin-21;
+    JAVA25_HOME = temurin-bin-25;
+    JAVA8_HOME = temurin-bin-8;
+  };
+  runtimeInputs = [
+    curl
+    gnugrep
+    jq
+  ];
+  text = builtins.readFile ./tester.sh;
+}

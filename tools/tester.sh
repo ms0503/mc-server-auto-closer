@@ -1,6 +1,10 @@
-#!@bash@
-# shellcheck disable=SC1008,SC2239 shell=bash
+#!/usr/bin/env bash
 set -euo pipefail
+
+: "${JAVA17_HOME:=/usr/lib/jvm/java-17-openjdk}"
+: "${JAVA21_HOME:=/usr/lib/jvm/java-21-openjdk}"
+: "${JAVA25_HOME:=/usr/lib/jvm/java-25-openjdk}"
+: "${JAVA8_HOME:=/usr/lib/jvm/java-8-openjdk}"
 
 _help() {
     printf "Usage: %s <MC_VER> <LOADER> <LOADER_VER> [<API_VER>] [<ARCHITECTURY_VER>] <MCSAC_VER> <MCSAC_PLATFORM>\n" "$(basename "$0")"
@@ -22,9 +26,9 @@ _get_mod_download_url() {
     project=$1
     ver=$2
     if [[ ! -f /tmp/modrinth-$project-$ver.json ]]; then
-        "@curl@" -fsSL "https://api.modrinth.com/v2/project/$project/version/$ver" >"/tmp/modrinth-$project-$ver.json"
+        curl -fsSL "https://api.modrinth.com/v2/project/$project/version/$ver" >"/tmp/modrinth-$project-$ver.json"
     fi
-    url=$(<"/tmp/modrinth-$project-$ver.json" "@jq@" -r '((.files[] | select(.primary)) // .files[0]).url')
+    url=$(<"/tmp/modrinth-$project-$ver.json" jq -r '((.files[] | select(.primary)) // .files[0]).url')
     printf "%s" "$url"
 }
 
@@ -35,9 +39,9 @@ _get_mod_filename() {
     project=$1
     ver=$2
     if [[ ! -f /tmp/modrinth-$project-$ver.json ]]; then
-        "@curl@" -fsSL "https://api.modrinth.com/v2/project/$project/version/$ver" >"/tmp/modrinth-$project-$ver.json"
+        curl -fsSL "https://api.modrinth.com/v2/project/$project/version/$ver" >"/tmp/modrinth-$project-$ver.json"
     fi
-    name=$(<"/tmp/modrinth-$project-$ver.json" "@jq@" -r '((.files[] | select(.primary)) // .files[0]).filename')
+    name=$(<"/tmp/modrinth-$project-$ver.json" jq -r '((.files[] | select(.primary)) // .files[0]).filename')
     printf "%s" "$name"
 }
 
@@ -46,9 +50,9 @@ _get_mod_name() {
     local name
     project=$1
     if [[ ! -f /tmp/modrinth-$project.json ]]; then
-        "@curl@" -fsSL "https://api.modrinth.com/v2/project/$project" >"/tmp/modrinth-$project.json"
+        curl -fsSL "https://api.modrinth.com/v2/project/$project" >"/tmp/modrinth-$project.json"
     fi
-    name=$(<"/tmp/modrinth-$project.json" "@jq@" -r .title)
+    name=$(<"/tmp/modrinth-$project.json" jq -r .title)
     printf "%s" "$name"
 }
 
@@ -72,7 +76,7 @@ _get_mod() {
     else
         printf "==== Download %s\n" "$name"
         url=$(_get_mod_download_url "$project" "$ver")
-        "@curl@" -fsSLo "$orig_filename" "$url"
+        curl -fsSLo "$orig_filename" "$url"
         cp "$orig_filename" "/tmp/$cache_filename"
     fi
 }
@@ -104,16 +108,16 @@ _get_java_executable() {
     ver=$1
     case "$ver" in
     8)
-        printf "@java8@"
+        printf "%s" "$JAVA8_HOME/bin/java"
         ;;
     17)
-        printf "@java17@"
+        printf "%s" "$JAVA17_HOME/bin/java"
         ;;
     21)
-        printf "@java21@"
+        printf "%s" "$JAVA21_HOME/bin/java"
         ;;
     25)
-        printf "@java25@"
+        printf "%s" "$JAVA25_HOME/bin/java"
         ;;
     *)
         return 1
@@ -166,11 +170,11 @@ _create_jvm_args() {
     "_create_jvm_args_java$java_ver"
     if [[ $mc_ver_release = 1 ]]; then
         if [[ 7 -le $mc_ver_major && $mc_ver_major -le 11 ]]; then
-            "@curl@" -fsSLOJ https://launcher.mojang.com/v1/objects/4bb89a97a66f350bc9f73b3ca8509632682aea2e/log4j2_17-111.xml
+            curl -fsSLOJ https://launcher.mojang.com/v1/objects/4bb89a97a66f350bc9f73b3ca8509632682aea2e/log4j2_17-111.xml
             printf -- "-Dlog4j.configurationFile=log4j2_17-111.xml"
         fi
         if [[ 12 -le $mc_ver_major && $mc_ver_major -le 16 ]]; then
-            "@curl@" -fsSLOJ https://launcher.mojang.com/v1/objects/02937d122c86ce73319ef9975b58896fc1b491d1/log4j2_112-116.xml
+            curl -fsSLOJ https://launcher.mojang.com/v1/objects/02937d122c86ce73319ef9975b58896fc1b491d1/log4j2_112-116.xml
             printf -- "-Dlog4j.configurationFile=log4j2_112-116.xml"
         fi
         if [[ $mc_ver_major = 17 || ($mc_ver_major = 18 && -z $mc_ver_minor) ]]; then
@@ -195,11 +199,11 @@ _setup_fabric_server() {
     mc_ver=$mc_ver_release.$mc_ver_major${mc_ver_minor:+".$mc_ver_minor"}
     if [[ $java_ver -lt 9 ]]; then
         # shellcheck disable=SC2016
-        jvm_args='$("@grep@" -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
+        jvm_args='$(grep -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
     else
         jvm_args=@user_jvm_args.txt
     fi
-    "@curl@" -fsSLOJ "https://meta.fabricmc.net/v2/versions/loader/$mc_ver/$loader_ver/1.1.2/server/jar"
+    curl -fsSLOJ "https://meta.fabricmc.net/v2/versions/loader/$mc_ver/$loader_ver/1.1.2/server/jar"
     printf "eula=true\n" >eula.txt
     {
         printf "#!/usr/bin/env bash\n"
@@ -228,12 +232,12 @@ _setup_forge_server() {
     mc_ver=$mc_ver_release.$mc_ver_major${mc_ver_minor:+".$mc_ver_minor"}
     if [[ $java_ver -lt 9 ]]; then
         # shellcheck disable=SC2016
-        jvm_args='$("@grep@" -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
+        jvm_args='$(grep -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
     else
         jvm_args=@user_jvm_args.txt
     fi
-    "@curl@" -fsSLOJ "https://maven.minecraftforge.net/net/minecraftforge/forge/$mc_ver-$loader_ver/forge-$mc_ver-$loader_ver-installer.jar"
-    "@java25@" -jar "forge-$mc_ver-$loader_ver-installer.jar" --installServer .
+    curl -fsSLOJ "https://maven.minecraftforge.net/net/minecraftforge/forge/$mc_ver-$loader_ver/forge-$mc_ver-$loader_ver-installer.jar"
+    "$JAVA25_HOME/bin/java" -jar "forge-$mc_ver-$loader_ver-installer.jar" --installServer .
     printf "eula=true\n" >eula.txt
     if [[ -f run.sh ]]; then
         if [[ -n ${JAVA_HOME:-} ]]; then
@@ -267,8 +271,8 @@ _setup_neoforge_server() {
     mc_ver_minor=$3
     loader_ver=$4
     java_ver=$(_get_java_version "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor")
-    "@curl@" -fsSLOJ "https://maven.neoforged.net/releases/net/neoforged/neoforge/$loader_ver/neoforge-$loader_ver-installer.jar"
-    "@java25@" -jar "neoforge-$loader_ver-installer.jar" --installServer .
+    curl -fsSLOJ "https://maven.neoforged.net/releases/net/neoforged/neoforge/$loader_ver/neoforge-$loader_ver-installer.jar"
+    "$JAVA25_HOME/bin/java" -jar "neoforge-$loader_ver-installer.jar" --installServer .
     printf "eula=true\n" >eula.txt
     if [[ -n ${JAVA_HOME:-} ]]; then
         sed -i 's;^java;'"$(_get_java_executable "$java_ver")"';' run.sh
@@ -293,13 +297,13 @@ _setup_quilt_server() {
     mc_ver=$mc_ver_release.$mc_ver_major${mc_ver_minor:+".$mc_ver_minor"}
     if [[ $java_ver -lt 9 ]]; then
         # shellcheck disable=SC2016
-        jvm_args='$("@grep@" -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
+        jvm_args='$(grep -v '\''^\s*\(#\|$\)'\'' user_jvm_args.txt)'
     else
         jvm_args=@user_jvm_args.txt
     fi
-    "@curl@" -fsSLOJ "https://quiltmc.org/api/v1/download-latest-installer/java-universal"
+    curl -fsSLOJ "https://quiltmc.org/api/v1/download-latest-installer/java-universal"
     # --create-scripts option does not work
-    "@java25@" -jar quilt-installer-*.jar install server "$mc_ver" "$loader_ver" --download-server --install-dir=.
+    "$JAVA25_HOME/bin/java" -jar quilt-installer-*.jar install server "$mc_ver" "$loader_ver" --download-server --install-dir=.
     printf "eula=true\n" >eula.txt
     {
         printf "#!/usr/bin/env bash\n"

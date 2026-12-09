@@ -1,5 +1,4 @@
-#!@bash@
-# shellcheck disable=SC1008,SC2239 shell=bash
+#!/usr/bin/env bash
 set -euo pipefail
 shopt -s globstar
 
@@ -7,8 +6,8 @@ _help() {
     printf "Usage: %s <dotenv_file> <target>\n" "$0"
     printf "\n"
     printf "Arguments:\n"
-    printf "\t<dotenv_file>\tpath to .env file\n"
-    printf "\t<target>\ttarget of publication (\"ghr\" or \"modrinth\")\n"
+    printf "	<dotenv_file>	path to .env file\n"
+    printf "	<target>	target of publication (\"ghr\" or \"modrinth\")\n"
 }
 
 _ghr() {
@@ -16,7 +15,8 @@ _ghr() {
     local ver
     token=$1
     ver=$(
-        <buildSrc/src/main/kotlin/**/Constants.kt grep "const val VERSION = " | sed 's/.* = "\(.\+\)"/\1/'
+        <build-logic/**/Constants.kt grep "const val VERSION = " |
+            sed 's/.* = "\(.\+\)"/\1/'
     )
     echo "$token" | gh auth login --with-token
     gh release create "v$ver" --draft --title "v$ver"
