@@ -6,6 +6,7 @@
   temurin-bin-21,
   temurin-bin-25,
   temurin-bin-8,
+  util-linux,
   writeShellApplication,
 }:
 writeShellApplication {
@@ -20,6 +21,7 @@ writeShellApplication {
     curl
     gnugrep
     jq
+    util-linux
   ];
   text = builtins.readFile ./tester.sh;
 }

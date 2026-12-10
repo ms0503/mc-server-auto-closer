@@ -1,0 +1,29 @@
+[libraries.architectury]
+module = "dev.architectury:architectury"
+version.ref = "architectury"
+
+[libraries.architectury-fabric]
+module = "dev.architectury:architectury-fabric"
+version.ref = "architectury"
+
+[libraries.architectury-neoforge]
+module = "dev.architectury:architectury-neoforge"
+version.ref = "architectury"
+
+[libraries.fabric-loader]
+module = "net.fabricmc:fabric-loader"
+version.ref = "fabric-loader"
+
+[libraries.minecraft]
+module = "com.mojang:minecraft"
+version.ref = "minecraft"
+
+[libraries.neoforge]
+module = "net.neoforged:neoforge"
+version.ref = "neoforge"
+
+[versions]
+architectury = "12.0.29"
+fabric-loader = "0.20.1"
+minecraft = "1.20.5"
+neoforge = "20.5.21-beta"

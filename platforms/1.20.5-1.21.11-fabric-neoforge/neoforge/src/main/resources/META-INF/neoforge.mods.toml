@@ -1,0 +1,32 @@
+issueTrackerURL = "https://github.com/ms0503/mc-server-auto-closer/issues"
+license = "MIT"
+loaderVersion = "[3,)"
+modLoader = "javafml"
+
+[[dependencies."${mod_id}"]]
+mandatory = true
+modId = "architectury"
+ordering = "AFTER"
+side = "BOTH"
+versionRange = "[12.0.26,13),[13.0.1,14),[14.0.3,15),[15.0.1,16),[16.0.3,17),[17.0.4,18),[18.0.3,19),[19.0.1,20)"
+
+[[dependencies."${mod_id}"]]
+mandatory = true
+modId = "minecraft"
+ordering = "NONE"
+side = "SERVER"
+versionRange = "[1.20.5,1.21.11]"
+
+[[dependencies."${mod_id}"]]
+mandatory = true
+modId = "neoforge"
+ordering = "NONE"
+side = "SERVER"
+versionRange = "[20.5.0-beta,20.6),[20.6.1-beta,21.1),[21.1.1,21.12)"
+
+[[mods]]
+authors = "Sora Tonami"
+description = """${description}"""
+displayName = "${mod_name}"
+modId = "${mod_id}"
+version = "${version}"

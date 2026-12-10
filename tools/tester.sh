@@ -183,6 +183,37 @@ _create_jvm_args() {
     fi
 }
 
+_run_and_exit_server() {
+    local mc_ver_release
+    local mc_ver_major
+    local mc_ver_minor
+    local server_pid
+    local server_stdin
+    local server_stdout
+    mc_ver_release=$1
+    mc_ver_major=$2
+    mc_ver_minor=$3
+    shift 3
+    # Workaround for MC-305939
+    if [[ $mc_ver_release = 1 && $mc_ver_major = 21 && $mc_ver_minor = 11 ]]; then
+        coproc SERVER { ./run.sh "$@"; }
+        # shellcheck disable=SC2153
+        server_pid=$SERVER_PID
+        server_stdin=${SERVER[1]}
+        server_stdout=${SERVER[0]}
+        while IFS= read -r line <&"$server_stdout"; do
+            echo "$line"
+            if [[ $line = *"Done"*"help"* ]]; then
+                break
+            fi
+        done
+        echo stop >&"$server_stdin"
+        wait "$server_pid"
+    else
+        ./run.sh "$@" <<<stop
+    fi
+}
+
 _setup_fabric_server() {
     local mc_ver_release
     local mc_ver_major
@@ -212,7 +243,7 @@ _setup_fabric_server() {
     } >run.sh
     chmod a+x run.sh
     _create_jvm_args "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" >user_jvm_args.txt
-    ./run.sh nogui <<<stop
+    _run_and_exit_server "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" nogui
 }
 
 _setup_forge_server() {
@@ -244,7 +275,9 @@ _setup_forge_server() {
             sed -i 's;^java;'"$(_get_java_executable "$java_ver")"';' run.sh
         fi
     else
-        if [[ -f forge-$mc_ver-$loader_ver-universal.jar ]]; then
+        if [[ -f forge-$mc_ver-$loader_ver-shim.jar ]]; then
+            server_file=forge-$mc_ver-$loader_ver-shim.jar
+        elif [[ -f forge-$mc_ver-$loader_ver-universal.jar ]]; then
             server_file=forge-$mc_ver-$loader_ver-universal.jar
         else
             server_file=forge-$mc_ver-$loader_ver.jar
@@ -257,7 +290,7 @@ _setup_forge_server() {
         chmod a+x run.sh
     fi
     _create_jvm_args "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" >user_jvm_args.txt
-    ./run.sh nogui <<<stop
+    _run_and_exit_server "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" nogui
 }
 
 _setup_neoforge_server() {
@@ -278,7 +311,7 @@ _setup_neoforge_server() {
         sed -i 's;^java;'"$(_get_java_executable "$java_ver")"';' run.sh
     fi
     _create_jvm_args "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" >user_jvm_args.txt
-    ./run.sh nogui <<<stop
+    _run_and_exit_server "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" nogui
 }
 
 _setup_quilt_server() {
@@ -312,7 +345,7 @@ _setup_quilt_server() {
     } >run.sh
     chmod a+x run.sh
     _create_jvm_args "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" >user_jvm_args.txt
-    ./run.sh nogui <<<stop
+    _run_and_exit_server "$mc_ver_release" "$mc_ver_major" "$mc_ver_minor" nogui
 }
 
 if [[ $# -lt 5 || 7 -lt $# ]]; then

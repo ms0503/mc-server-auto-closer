@@ -12,33 +12,48 @@
                   <project path="$PROJECT_DIR$/platforms/1.12.2-forge" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" name="MCServerAutoCloser-1.17.1-1.20.2-fabric-forge">
+              <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge" name="MCServerAutoCloser-1.17.1-1.20.4-fabric-forge">
                 <projects>
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/common" />
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/fabric" />
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/forge" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/common" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/fabric" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/forge" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" name="local-build-logic">
+              <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic" name="local-build-logic">
                 <projects>
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" />
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic/local-common-parts" />
-                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic/platform-common-parts" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic/local-common-parts" />
+                  <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic/platform-common-parts" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/platforms/1.20.2-neoforge" name="MCServerAutoCloser-1.20.2-neoforge">
+              <build path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge" name="MCServerAutoCloser-1.20.2-1.20.4-neoforge">
                 <projects>
-                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge" />
-                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/common" />
-                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/neoforge" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/common" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/neoforge" />
                 </projects>
               </build>
-              <build path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic" name="local-build-logic">
+              <build path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic" name="local-build-logic">
                 <projects>
-                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic" />
-                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/local-common-parts" />
-                  <project path="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/platform-common-parts" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic/local-common-parts" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic/platform-common-parts" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge" name="MCServerAutoCloser-1.20.5-1.21.11-fabric-neoforge">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/common" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/fabric" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/neoforge" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic" name="local-build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic/local-common-parts" />
+                  <project path="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic/platform-common-parts" />
                 </projects>
               </build>
               <build path="$PROJECT_DIR$/platforms/1.7.10-forge" name="MCServerAutoCloser-1.7.10-forge">
@@ -76,19 +91,26 @@
             <option value="$PROJECT_DIR$/build-logic/once-common-parts" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/platforms/1.12.2-forge" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/common" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/fabric" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/forge" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic/local-common-parts" />
-            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.2-fabric-forge/local-build-logic/platform-common-parts" />
-            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge" />
-            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/common" />
-            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic" />
-            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/local-common-parts" />
-            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/local-build-logic/platform-common-parts" />
-            <option value="$PROJECT_DIR$/platforms/1.20.2-neoforge/neoforge" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/common" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/fabric" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/forge" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic/local-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/local-build-logic/platform-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/common" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic/local-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/local-build-logic/platform-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.20.2-1.20.4-neoforge/neoforge" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/common" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/fabric" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic/local-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/local-build-logic/platform-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.20.5-1.21.11-fabric-neoforge/neoforge" />
             <option value="$PROJECT_DIR$/platforms/1.7.10-forge" />
           </set>
         </option>
