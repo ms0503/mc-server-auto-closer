@@ -45,7 +45,20 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
             configure<ModrinthExtension> {
                 changelog = File(findRepositoryRoot(projectDir), "CHANGELOG.md").readText()
                 debugMode = false
-                gameVersions.addAll("1.17.1", "1.18", "1.18.1", "1.18.2", "1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4", "1.20", "1.20.1", "1.20.2")
+                gameVersions.addAll(
+                    "1.17.1",
+                    "1.18",
+                    "1.18.1",
+                    "1.18.2",
+                    "1.19",
+                    "1.19.1",
+                    "1.19.2",
+                    "1.19.3",
+                    "1.19.4",
+                    "1.20",
+                    "1.20.1",
+                    "1.20.2"
+                )
                 projectId = providers.gradleProperty("modrinth_project_id")
                 syncBodyFrom = File(findRepositoryRoot(projectDir), "README.md").readText()
                 token = env.fetchOrNull("MODRINTH_TOKEN")
@@ -53,11 +66,7 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
                 versionType = "release"
             }
             pluginManager.withPlugin("com.gradleup.shadow") {
-                val shadowBundle = configurations.register("shadowBundle") {
-                    isCanBeConsumed = false
-                    isCanBeResolved = true
-                    isTransitive = false
-                }
+                val shadowBundle = configurations.named("shadowBundle")
                 tasks.named<ShadowJar>(SHADOW_JAR_TASK_NAME) {
                     archiveClassifier.set("dev-shadow")
                     configurations.set(listOf(shadowBundle.get()))

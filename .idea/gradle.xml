@@ -52,6 +52,7 @@
                   <project path="$PROJECT_DIR$/build-logic/architectury-common-parts" />
                   <project path="$PROJECT_DIR$/build-logic/base" />
                   <project path="$PROJECT_DIR$/build-logic/common-parts" />
+                  <project path="$PROJECT_DIR$/build-logic/final-common-parts" />
                   <project path="$PROJECT_DIR$/build-logic/once-common-parts" />
                 </projects>
               </build>
@@ -71,6 +72,7 @@
             <option value="$PROJECT_DIR$/build-logic/architectury-common-parts" />
             <option value="$PROJECT_DIR$/build-logic/base" />
             <option value="$PROJECT_DIR$/build-logic/common-parts" />
+            <option value="$PROJECT_DIR$/build-logic/final-common-parts" />
             <option value="$PROJECT_DIR$/build-logic/once-common-parts" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/platforms/1.12.2-forge" />

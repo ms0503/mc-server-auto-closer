@@ -17,6 +17,7 @@ plugins {
     alias(rootLibs.plugins.minotaur)
     id("dev.ms0503.mcserverautocloser.build.base")
     id("dev.ms0503.mcserverautocloser.build.common-parts")
+    id("dev.ms0503.mcserverautocloser.build.final-common-parts")
     id("dev.ms0503.mcserverautocloser.build.once-common-parts")
     idea
 }

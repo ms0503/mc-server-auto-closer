@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.gradle.utils.extendsFrom
 plugins {
     id("dev.ms0503.mcserverautocloser.build.base")
     id("dev.ms0503.mcserverautocloser.build.common-parts")
+    id("dev.ms0503.mcserverautocloser.build.final-common-parts")
     id("dev.ms0503.mcserverautocloser.build.architectury-common-parts")
     id("dev.ms0503.mcserverautocloser.build.local-common-parts")
     id("dev.ms0503.mcserverautocloser.build.platform-common-parts")
