@@ -61,4 +61,5 @@ modrinth {
     )
     loaders.add("forge")
     versionName = "v${version} for Forge"
+    versionNumber = "${version}+forge"
 }

@@ -59,6 +59,7 @@ modrinth {
     syncBodyFrom = file("../../README.md").readText()
     token = env.fetchOrNull("MODRINTH_TOKEN")
     uploadFile.set(tasks.jar)
+    versionName = "v${version}"
     versionNumber = version.toString()
     versionType = "release"
 }

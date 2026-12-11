@@ -127,6 +127,6 @@ modrinth {
             .flatMap { it.output }
     )
     versionName = "v${version} for Forge"
-    versionNumber = version.toString()
+    versionNumber = "${version}+forge"
     versionType = "release"
 }

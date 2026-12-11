@@ -57,4 +57,5 @@ modrinth {
     )
     loaders.add("fabric")
     versionName = "v${version} for Fabric"
+    versionNumber = "${version}+fabric"
 }

@@ -53,7 +53,6 @@ class PlatformCommonPartsPlugin : Plugin<Project> {
                 projectId = providers.gradleProperty("modrinth_project_id")
                 syncBodyFrom = File(findRepositoryRoot(projectDir), "README.md").readText()
                 token = env.fetchOrNull("MODRINTH_TOKEN")
-                versionNumber = version.toString()
                 versionType = "release"
             }
             pluginManager.withPlugin("com.gradleup.shadow") {

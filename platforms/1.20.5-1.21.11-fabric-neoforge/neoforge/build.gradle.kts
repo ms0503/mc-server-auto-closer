@@ -68,4 +68,5 @@ modrinth {
     )
     loaders.add("neoforge")
     versionName = "v${version} for NeoForge"
+    versionNumber = "${version}+neoforge"
 }

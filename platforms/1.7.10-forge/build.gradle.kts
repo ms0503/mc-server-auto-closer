@@ -107,7 +107,7 @@ modrinth {
     token = env.MODRINTH_TOKEN.value
     uploadFile.set(tasks.named("reobfJar"))
     versionName = "v${version} for Forge"
-    versionNumber = version.toString()
+    versionNumber = "${version}+forge"
     versionType = "release"
 }
 
