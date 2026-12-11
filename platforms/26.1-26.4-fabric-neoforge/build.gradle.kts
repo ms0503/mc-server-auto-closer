@@ -32,6 +32,14 @@ tasks.jar {
     from(neoforgeJar.flatMap { it.archiveFile }.map(::zipTree))
 }
 
+tasks.build {
+    dependsOn(listOf("common", "fabric", "neoforge").map { project(":${it}").tasks.build })
+}
+
+tasks.clean {
+    dependsOn(listOf("common", "fabric", "neoforge").map { project(":${it}").tasks.clean })
+}
+
 tasks.modrinth {
     dependsOn(tasks.build)
 }
@@ -52,4 +60,14 @@ modrinth {
     uploadFile.set(tasks.jar)
     versionNumber = version.toString()
     versionType = "release"
+}
+
+tasks.register("publishMavenPublicationToBuildRepository") {
+    dependsOn(
+        listOf(
+            "common",
+            "fabric",
+            "neoforge"
+        ).map { project(":${it}").tasks.named("publishMavenPublicationToBuildRepository") }
+    )
 }

@@ -18,5 +18,22 @@ architectury {
 }
 
 tasks.build {
-    dependsOn(project(":neoforge").tasks.build)
+    dependsOn(listOf("common", "neoforge").map { project(":${it}").tasks.build })
+}
+
+tasks.clean {
+    dependsOn(listOf("common", "neoforge").map { project(":${it}").tasks.clean })
+}
+
+tasks.register("modrinth") {
+    dependsOn(project(":neoforge").tasks.named("modrinth"))
+}
+
+tasks.register("publishMavenPublicationToBuildRepository") {
+    dependsOn(
+        listOf(
+            "common",
+            "neoforge"
+        ).map { project(":${it}").tasks.named("publishMavenPublicationToBuildRepository") }
+    )
 }

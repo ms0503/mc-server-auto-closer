@@ -18,5 +18,23 @@ architectury {
 }
 
 tasks.build {
-    dependsOn(project(":fabric").tasks.build, project(":forge").tasks.build)
+    dependsOn(listOf("common", "fabric", "forge").map { project(":${it}").tasks.build })
+}
+
+tasks.clean {
+    dependsOn(listOf("common", "fabric", "forge").map { project(":${it}").tasks.clean })
+}
+
+tasks.register("modrinth") {
+    dependsOn(listOf("fabric", "forge").map { project(":${it}").tasks.named("modrinth") })
+}
+
+tasks.register("publishMavenPublicationToBuildRepository") {
+    dependsOn(
+        listOf(
+            "common",
+            "fabric",
+            "forge"
+        ).map { project(":${it}").tasks.named("publishMavenPublicationToBuildRepository") }
+    )
 }
