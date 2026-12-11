@@ -8,6 +8,18 @@
       <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_2-fabric-forge-build-logic-platform-common-parts" target="25" />
       <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_2-fabric-forge-build-logic-platform-common-parts.main" target="25" />
       <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_2-fabric-forge-build-logic-platform-common-parts.test" target="25" />
+      <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_4-fabric-forge-build-logic-local-common-parts" target="25" />
+      <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_4-fabric-forge-build-logic-local-common-parts.main" target="25" />
+      <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_4-fabric-forge-build-logic-local-common-parts.test" target="25" />
+      <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_4-fabric-forge-build-logic-platform-common-parts" target="25" />
+      <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_4-fabric-forge-build-logic-platform-common-parts.main" target="25" />
+      <module name="1_17_1-1_20_4-fabric-forge.local-build-logic.MCServerAutoCloser-1_17_1-1_20_4-fabric-forge-build-logic-platform-common-parts.test" target="25" />
+      <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-1_20_4-neoforge-build-logic-local-common-parts" target="25" />
+      <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-1_20_4-neoforge-build-logic-local-common-parts.main" target="25" />
+      <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-1_20_4-neoforge-build-logic-local-common-parts.test" target="25" />
+      <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-1_20_4-neoforge-build-logic-platform-common-parts" target="25" />
+      <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-1_20_4-neoforge-build-logic-platform-common-parts.main" target="25" />
+      <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-1_20_4-neoforge-build-logic-platform-common-parts.test" target="25" />
       <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-neoforge-build-logic-local-common-parts" target="25" />
       <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-neoforge-build-logic-local-common-parts.main" target="25" />
       <module name="1_20_2-1_20_4-neoforge.local-build-logic.MCServerAutoCloser-1_20_2-neoforge-build-logic-local-common-parts.test" target="25" />
@@ -20,24 +32,18 @@
       <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_4-1_21_11-fabric-neoforge-build-logic-platform-common-parts" target="25" />
       <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_4-1_21_11-fabric-neoforge-build-logic-platform-common-parts.main" target="25" />
       <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_4-1_21_11-fabric-neoforge-build-logic-platform-common-parts.test" target="25" />
-      <module name="26_1-26_4-fabric-neoforge" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.common" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.common.main" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.common.test" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.fabric" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.fabric.main" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.fabric.test" target="25" />
+      <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_5-1_21_11-fabric-neoforge-build-logic-local-common-parts" target="25" />
+      <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_5-1_21_11-fabric-neoforge-build-logic-local-common-parts.main" target="25" />
+      <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_5-1_21_11-fabric-neoforge-build-logic-local-common-parts.test" target="25" />
+      <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_5-1_21_11-fabric-neoforge-build-logic-platform-common-parts" target="25" />
+      <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_5-1_21_11-fabric-neoforge-build-logic-platform-common-parts.main" target="25" />
+      <module name="1_20_5-1_21_11-fabric-neoforge.local-build-logic.MCServerAutoCloser-1_20_5-1_21_11-fabric-neoforge-build-logic-platform-common-parts.test" target="25" />
       <module name="26_1-26_4-fabric-neoforge.local-build-logic.MCServerAutoCloser-26_1-26_4-fabric-neoforge-build-logic-local-common-parts" target="25" />
       <module name="26_1-26_4-fabric-neoforge.local-build-logic.MCServerAutoCloser-26_1-26_4-fabric-neoforge-build-logic-local-common-parts.main" target="25" />
       <module name="26_1-26_4-fabric-neoforge.local-build-logic.MCServerAutoCloser-26_1-26_4-fabric-neoforge-build-logic-local-common-parts.test" target="25" />
       <module name="26_1-26_4-fabric-neoforge.local-build-logic.MCServerAutoCloser-26_1-26_4-fabric-neoforge-build-logic-platform-common-parts" target="25" />
       <module name="26_1-26_4-fabric-neoforge.local-build-logic.MCServerAutoCloser-26_1-26_4-fabric-neoforge-build-logic-platform-common-parts.main" target="25" />
       <module name="26_1-26_4-fabric-neoforge.local-build-logic.MCServerAutoCloser-26_1-26_4-fabric-neoforge-build-logic-platform-common-parts.test" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.main" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.neoforge" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.neoforge.main" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.neoforge.test" target="25" />
-      <module name="26_1-26_4-fabric-neoforge.test" target="25" />
     </bytecodeTargetLevel>
   </component>
 </project>

@@ -18,9 +18,5 @@ plugins {
 }
 
 includeBuild("../../../build-logic")
-include("MCServerAutoCloser-1.20.5-1.21.11-fabric-neoforge-build-logic-local-common-parts")
-include("MCServerAutoCloser-1.20.5-1.21.11-fabric-neoforge-build-logic-platform-common-parts")
-project(":MCServerAutoCloser-1.20.5-1.21.11-fabric-neoforge-build-logic-local-common-parts").projectDir =
-    file("local-common-parts")
-project(":MCServerAutoCloser-1.20.5-1.21.11-fabric-neoforge-build-logic-platform-common-parts").projectDir =
-    file("platform-common-parts")
+include("local-common-parts")
+include("platform-common-parts")
