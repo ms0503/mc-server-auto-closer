@@ -57,8 +57,7 @@ tasks.processResources {
 
 modrinth {
     dependencies.addAll(
-        ModDependency("lhGA9TYQ", DependencyType.REQUIRED), // Architectury API
-        ModDependency("ordsPcFz", DependencyType.REQUIRED) // Kotlin for Forge
+        ModDependency("lhGA9TYQ", DependencyType.REQUIRED) // Architectury API
     )
     loaders.add("forge")
     versionName = "v${version} for Forge"
