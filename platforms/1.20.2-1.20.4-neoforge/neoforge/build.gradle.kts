@@ -66,6 +66,6 @@ modrinth {
     dependencies.addAll(
         ModDependency("lhGA9TYQ", DependencyType.REQUIRED) // Architectury API
     )
-    loaders.add("forge")
-    versionName = "v${version} for Forge"
+    loaders.add("neoforge")
+    versionName = "v${version} for NeoForge"
 }
