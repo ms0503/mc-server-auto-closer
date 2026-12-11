@@ -10,6 +10,7 @@ import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.attributes.Category
 import org.gradle.api.attributes.LibraryElements
 import org.gradle.api.attributes.Usage
+import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.dependencies
@@ -67,6 +68,7 @@ class FinalCommonPartsPlugin : Plugin<Project> {
                 addMultiReleaseAttribute = false
                 archiveClassifier.set("dev-shadow")
                 configurations.set(listOf(shadowBundle.get()))
+                duplicatesStrategy = DuplicatesStrategy.INCLUDE
                 from(core.map { zipTree(it.singleFile) })
                 relocate("_COROUTINE", "dev.ms0503.mcserverautocloser.internal._COROUTINE")
                 relocate("kotlin", "dev.ms0503.mcserverautocloser.internal.kotlin")
