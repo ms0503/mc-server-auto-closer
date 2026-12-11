@@ -1,5 +1,6 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.SHADOW_JAR_TASK_NAME
+import com.gtnewhorizons.retrofuturagradle.ObfuscationAttribute
 import com.gtnewhorizons.retrofuturagradle.minecraft.RunMinecraftTask
 import dev.ms0503.mcserverautocloser.build.Constants.ARCHIVES_NAME
 import dev.ms0503.mcserverautocloser.build.Constants.DESCRIPTION
@@ -20,6 +21,18 @@ plugins {
     id("dev.ms0503.mcserverautocloser.build.final-common-parts")
     id("dev.ms0503.mcserverautocloser.build.once-common-parts")
     idea
+}
+
+configurations.core {
+    attributes {
+        attribute(
+            ObfuscationAttribute.OBFUSCATION_ATTRIBUTE,
+            objects.named(
+                ObfuscationAttribute::class.java,
+                ObfuscationAttribute.NO_MINECRAFT
+            )
+        )
+    }
 }
 
 base {
