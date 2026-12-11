@@ -1,7 +1,6 @@
 package dev.ms0503.mcserverautocloser.build
 
 import co.uzzu.dotenv.gradle.DotEnvRoot
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.SHADOW_JAR_TASK_NAME
 import dev.ms0503.mcserverautocloser.build.Constants.DESCRIPTION
 import dev.ms0503.mcserverautocloser.build.Helpers.findRepositoryRoot
 import java.io.File
@@ -11,7 +10,6 @@ import org.gradle.api.plugins.BasePluginExtension
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
-import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.getByType
@@ -24,7 +22,6 @@ class CommonPartsPlugin : Plugin<Project> {
         val env = project.extensions.getByType<DotEnvRoot>()
         with(project) {
             pluginManager.apply {
-                apply("com.gradleup.shadow")
                 apply("java")
                 apply("org.jetbrains.kotlin.jvm")
                 apply("maven-publish")
@@ -36,14 +33,10 @@ class CommonPartsPlugin : Plugin<Project> {
             tasks.withType<JavaCompile>().configureEach {
                 options.encoding = "UTF-8"
             }
-            tasks.named<Jar>("jar") {
-                archiveClassifier.set("dev")
-            }
             configure<PublishingExtension> {
                 publications {
                     create("maven", MavenPublication::class.java) {
                         artifact(tasks.named("jar"))
-                        artifact(tasks.named(SHADOW_JAR_TASK_NAME))
                         artifactId = extensions.getByType<BasePluginExtension>().archivesName.get()
                         from(components.named("java").get())
                         pom {

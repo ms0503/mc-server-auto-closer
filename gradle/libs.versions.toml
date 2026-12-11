@@ -62,6 +62,10 @@ version.ref = "kotlin"
 id = "com.modrinth.minotaur"
 version.ref = "minotaur"
 
+[plugins.shadow]
+id = "com.gradleup.shadow"
+version.ref = "shadow"
+
 [versions]
 architectury-loom = "1.17-SNAPSHOT"
 architectury-plugin = "3.5-SNAPSHOT"

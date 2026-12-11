@@ -10,6 +10,7 @@ plugins {
     alias(rootLibs.plugins.architectury.loom.no.remap) apply false
     alias(rootLibs.plugins.dotenv)
     alias(rootLibs.plugins.minotaur)
+    alias(rootLibs.plugins.shadow) apply false
     id("dev.ms0503.mcserverautocloser.build.base")
     id("dev.ms0503.mcserverautocloser.build.common-parts") apply false
 }
