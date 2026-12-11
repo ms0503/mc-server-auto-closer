@@ -12,6 +12,21 @@
                   <project path="$PROJECT_DIR$/platforms/1.12.2-forge" />
                 </projects>
               </build>
+              <build path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge" name="MCServerAutoCloser-1.16.5-fabric-forge">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge" />
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/common" />
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/fabric" />
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/forge" />
+                </projects>
+              </build>
+              <build path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic" name="local-build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic" />
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic/local-common-parts" />
+                  <project path="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic/platform-common-parts" />
+                </projects>
+              </build>
               <build path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge" name="MCServerAutoCloser-1.17.1-1.20.4-fabric-forge">
                 <projects>
                   <project path="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge" />
@@ -106,6 +121,13 @@
             <option value="$PROJECT_DIR$/build-logic/once-common-parts" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/platforms/1.12.2-forge" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/common" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/fabric" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/forge" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic/local-common-parts" />
+            <option value="$PROJECT_DIR$/platforms/1.16.5-fabric-forge/local-build-logic/platform-common-parts" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/common" />
             <option value="$PROJECT_DIR$/platforms/1.17.1-1.20.4-fabric-forge/fabric" />

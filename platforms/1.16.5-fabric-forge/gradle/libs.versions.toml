@@ -1,0 +1,29 @@
+[libraries.architectury]
+module = "me.shedaniel:architectury"
+version.ref = "architectury"
+
+[libraries.architectury-fabric]
+module = "me.shedaniel:architectury-fabric"
+version.ref = "architectury"
+
+[libraries.architectury-forge]
+module = "me.shedaniel:architectury-forge"
+version.ref = "architectury"
+
+[libraries.fabric-loader]
+module = "net.fabricmc:fabric-loader"
+version.ref = "fabric-loader"
+
+[libraries.forge]
+module = "net.minecraftforge:forge"
+version.ref = "forge"
+
+[libraries.minecraft]
+module = "com.mojang:minecraft"
+version.ref = "minecraft"
+
+[versions]
+architectury = "1.32.68"
+fabric-loader = "0.20.1"
+forge = "1.16.5-36.2.42"
+minecraft = "1.16.5"

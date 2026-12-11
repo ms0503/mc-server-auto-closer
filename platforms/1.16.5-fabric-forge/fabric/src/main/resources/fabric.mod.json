@@ -1,0 +1,39 @@
+{
+    "authors": [
+        "Sora Tonami"
+    ],
+    "contact": {
+        "email": "ms0503@outlook.com",
+        "homepage": "https://ms0503.dev",
+        "issues": "https://github.com/ms0503/mc-server-auto-closer/issues"
+    },
+    "custom": {
+        "modmenu": {
+            "links": {
+                "modmenu.github_releases": "https://github.com/ms0503/mc-server-auto-closer/releases",
+                "modmenu.modrinth": "https://modrinth.com/mod/mc-server-auto-closer/settings",
+                "modmenu.twitter": "https://twitter.com/ms0503_"
+            },
+            "update_checker": true
+        }
+    },
+    "depends": {
+        "architectury": "^1.32.63",
+        "fabricloader": ">=0.12.0",
+        "java": ">=8",
+        "minecraft": "1.16.5"
+    },
+    "description": "${description}",
+    "entrypoints": {
+        "server": [
+            "dev.ms0503.mcserverautocloser.fabric.MCSACModFabric"
+        ]
+    },
+    "environment": "server",
+    "id": "${mod_id}",
+    "license": "MIT",
+    "mixins": [],
+    "name": "${mod_name}",
+    "schemaVersion": 1,
+    "version": "${version}"
+}
