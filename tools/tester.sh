@@ -194,8 +194,8 @@ _run_and_exit_server() {
     mc_ver_major=$2
     mc_ver_minor=$3
     shift 3
-    # Workaround for MC-305939
-    if [[ $mc_ver_release = 1 && $mc_ver_major = 21 && $mc_ver_minor = 11 ]]; then
+    # Workaround for MC-305939, fixed in 26.4
+    if [[ ($mc_ver_release = 1 && $mc_ver_major = 21 && $mc_ver_minor = 11) || ($mc_ver_release = 26 && $mc_ver_major -lt 4) ]]; then
         coproc SERVER { ./run.sh "$@"; }
         # shellcheck disable=SC2153
         server_pid=$SERVER_PID

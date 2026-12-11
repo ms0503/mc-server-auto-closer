@@ -2,6 +2,10 @@
 module = "dev.architectury.loom:dev.architectury.loom.gradle.plugin"
 version.ref = "architectury-loom"
 
+[libraries.architectury-loom-no-remap]
+module = "dev.architectury.loom-no-remap:dev.architectury.loom-no-remap.gradle.plugin"
+version.ref = "architectury-loom"
+
 [libraries.architectury-plugin]
 module = "architectury-plugin:architectury-plugin.gradle.plugin"
 version.ref = "architectury-plugin"
@@ -36,6 +40,10 @@ version.ref = "architectury-plugin"
 
 [plugins.architectury-loom]
 id = "dev.architectury.loom"
+version.ref = "architectury-loom"
+
+[plugins.architectury-loom-no-remap]
+id = "dev.architectury.loom-no-remap"
 version.ref = "architectury-loom"
 
 [plugins.dotenv]
