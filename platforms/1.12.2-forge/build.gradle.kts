@@ -5,6 +5,7 @@ import dev.ms0503.mcserverautocloser.build.Constants.DESCRIPTION
 import dev.ms0503.mcserverautocloser.build.Constants.MOD_ID
 import dev.ms0503.mcserverautocloser.build.Constants.MOD_NAME
 import dev.ms0503.mcserverautocloser.build.Constants.VERSION
+import net.minecraftforge.renamer.gradle.RenameJar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -121,7 +122,10 @@ modrinth {
     projectId = providers.gradleProperty("modrinth_project_id")
     syncBodyFrom = file("../../README.md").readText()
     token = env.MODRINTH_TOKEN.value
-    uploadFile.set(tasks.named("rename${SHADOW_JAR_TASK_NAME.replaceFirstChar(Char::uppercase)}"))
+    uploadFile.set(
+        tasks.named<RenameJar>("rename${SHADOW_JAR_TASK_NAME.replaceFirstChar(Char::uppercase)}")
+            .flatMap { it.output }
+    )
     versionName = "v${version} for Forge"
     versionNumber = version.toString()
     versionType = "release"
