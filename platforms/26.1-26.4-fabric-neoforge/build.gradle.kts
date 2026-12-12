@@ -53,7 +53,7 @@ modrinth {
         // Fabric dependencies
         ModDependency("mOgUt4GM", DependencyType.OPTIONAL) // Modmenu (optional)
     )
-    gameVersions.addAll("26.1.2", "26.2", "26.3", "26.4")
+    gameVersions.addAll("26.1", "26.1.1", "26.1.2", "26.2", "26.3", "26.4")
     loaders.addAll("fabric", "neoforge")
     projectId = providers.gradleProperty("modrinth_project_id")
     syncBodyFrom = file("../../README.md").readText()
