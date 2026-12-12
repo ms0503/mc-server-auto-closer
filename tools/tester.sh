@@ -390,7 +390,11 @@ if [[ $loader = fabric ]]; then
     _get_mod fabric fabric-api "$api_ver"
 fi
 if [[ $loader = quilt ]]; then
-    _get_mod quilt qsl "$api_ver"
+    if ! _get_mod quilt qsl "$api_ver"; then
+        printf "====== %s for specified version is not found\n" "$(_get_mod_name qsl)"
+        printf "====== Fallback to %s\n" "$(_get_mod_name fabric-api)"
+        _get_mod quilt fabric-api "$api_ver"
+    fi
 fi
 if [[ -n ${architectury_ver:-} ]]; then
     _get_mod "$loader" architectury-api "$architectury_ver"
