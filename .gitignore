@@ -66,5 +66,5 @@ run
 runs
 
 !**/src/**/build/*
-!.env.example
+!.env.template
 !gradle-wrapper.jar
