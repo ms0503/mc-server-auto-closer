@@ -1,0 +1,54 @@
+jobs:
+  build-core:
+    runs-on: "ubuntu-24.04"
+    steps:
+      - name: "Checkout repository"
+        uses: "actions/checkout@v7.0.1"
+      - name: "Setup JDK"
+        uses: "actions/setup-java@v6.3.0"
+        with: &jdk
+          distribution: "temurin"
+          java-version: "25"
+      - name: "Setup Gradle"
+        uses: "gradle/actions/setup-gradle@v6.4.1"
+      - name: "Build"
+        run: "./gradlew -p core build"
+  build:
+    needs: "build-core"
+    runs-on: "ubuntu-24.04"
+    steps:
+      - name: "Checkout repository"
+        uses: "actions/checkout@v7.0.1"
+      - name: "Setup JDK"
+        uses: "actions/setup-java@v6.3.0"
+        with: *jdk
+      - name: "Setup Gradle"
+        uses: "gradle/actions/setup-gradle@v6.4.1"
+      - env:
+          GPG_KEY_ID: "${{ vars.GPG_KEY_ID }}"
+          GPG_PASSPHRASE: "${{ secrets.GPG_PASSPHRASE }}"
+          GPG_SECRET_KEY: "${{ secrets.GPG_SECRET_KEY }}"
+          MODRINTH_TOKEN: "${{ secrets.MODRINTH_TOKEN }}"
+        name: "Build"
+        run: |
+          ${{ matrix.preprocess || '' }}
+          ./gradlew -p "platforms/${{ matrix.platform }}" build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: "1.7.10-forge"
+            preprocess: "./gradlew -p platforms/1.7.10-forge setupCIWorkspace"
+        platform:
+          - "1.7.10-forge"
+          - "1.12.2-forge"
+          - "1.16.5-fabric-forge"
+          - "1.17.1-1.20.4-fabric-forge"
+          - "1.20.2-1.20.4-neoforge"
+          - "1.20.5-1.21.11-fabric-neoforge"
+          - "26.1-26.4-fabric-neoforge"
+name: "Build"
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
